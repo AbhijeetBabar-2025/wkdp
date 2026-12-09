@@ -4,6 +4,7 @@ import { loadSkill } from "./skills";
 import { candidateContext } from "./profile";
 import { addEvent } from "./applications";
 import { createDraft, deleteDraft, getThread, sendDraft, updateDraft, type ParsedMessage } from "./gmail";
+import { UNTRUSTED_TEXT_RULE } from "./untrusted";
 
 export type Draft = {
   id: number;
@@ -38,12 +39,13 @@ function threadTranscript(thread: ParsedMessage[]): string {
     .join("\n\n");
 }
 
-const REPLY_RULES = `You are drafting a REPLY on the candidate's behalf to the latest message in this email thread.
+export const REPLY_RULES = `You are drafting a REPLY on the candidate's behalf to the latest message in this email thread.
 Use the frameworks below for tone and structure, but this is a reply, not a cold email:
 - Write as the candidate, first person, warm and concise (under 160 words unless scheduling details need more).
 - Answer what the sender actually asked. If they ask for availability, offer 2–3 placeholder slots like "[Tue 10am–12pm MT]" for the candidate to fill in.
 - Never invent facts, numbers, salary expectations or commitments that are not in the resume/profile. Use [brackets] for anything the candidate must fill in.
-- Output ONLY the email body text (no subject line, no markdown headings), ending with the candidate's first name.`;
+- Output ONLY the email body text (no subject line, no markdown headings), ending with the candidate's first name.
+${UNTRUSTED_TEXT_RULE}`;
 
 /**
  * Generate a reply with ResumeSkills and save it as a Gmail draft in the same thread.

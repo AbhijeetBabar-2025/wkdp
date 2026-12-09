@@ -13,6 +13,7 @@ export const DEFAULT_PREFS = {
   per_company_cap: "2",
   site_hourly_cap: "4", // applications per job site (registrable domain) in any rolling hour (pacing.ts)
   max_age_days: "30",
+  run_retention_days: "90", // after this, a run's screenshots and filled-in values are deleted; its outcome stays (retention.ts)
   dry_run_until: "",
   paused: "0",
   ai_free_text: "1",
@@ -21,7 +22,7 @@ export const DEFAULT_PREFS = {
   discover_companies: "0", // "1" = crawl ATS boards seen in feeds and alerts (discovery/companies.ts)
   agent_submit: "0", // "1" = the apply agent (sites with a guide) may submit live; "0" = it fills, then Needs you
   terms_accepted: "", // the usage notice version this account accepted (terms.ts); nothing is submitted until it matches
-  ai_monthly_cap_usd: "", // estimated Claude spend per calendar month at which AI calls stop (usage.ts); empty = no limit
+  ai_monthly_cap_usd: "20", // estimated Claude spend per calendar month at which AI calls stop (usage.ts); empty = no limit. A default, so a forgotten install can't run up a bill
 };
 export type PrefKey = keyof typeof DEFAULT_PREFS;
 
@@ -94,6 +95,7 @@ export const NUMERIC_BOUNDS = {
   per_company_cap: [1, 20],
   site_hourly_cap: [1, 20],
   max_age_days: [1, 365],
+  run_retention_days: [7, 3650],
 } as const;
 
 /** Parsed integer for a numeric pref form value, or null (blank / not a number / out of range) meaning keep the old value. */

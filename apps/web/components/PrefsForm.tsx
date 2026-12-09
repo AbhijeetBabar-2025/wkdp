@@ -25,6 +25,7 @@ export async function PrefsForm() {
           {num("per_company_cap", "Max per company per 30 days")}
           {num("site_hourly_cap", "Max per job site per hour")}
           {num("max_age_days", "Ignore postings older than (days)")}
+          {num("run_retention_days", "Keep form screenshots and answers for (days)")}
           <label className="flex items-center gap-3"><input type="checkbox" name="remote_ok" defaultChecked={getPref("remote_ok") === "1"} className="h-5 w-5 accent-ink" /> Remote jobs OK anywhere</label>
           <label className="flex items-center gap-3"><input type="checkbox" name="ai_free_text" defaultChecked={getPref("ai_free_text") === "1"} className="h-5 w-5 accent-ink" /> AI may write short free-text answers (≤150 words, shown on each card)</label>
           <label className="flex items-center gap-3 sm:col-span-2"><input type="checkbox" name="agent_submit" defaultChecked={getPref("agent_submit") === "1"} className="h-5 w-5 shrink-0 accent-ink" /> On Workable, SmartRecruiters, Recruitee, Workday and iCIMS, the AI agent may submit after the dry-run week (off: it fills the form and leaves it for you)</label>

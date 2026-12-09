@@ -2,6 +2,7 @@ import { z } from "zod";
 import { json, provider } from "./llm";
 import { EMAIL_TYPES } from "./status";
 import type { ParsedMessage } from "./gmail";
+import { UNTRUSTED_TEXT_RULE } from "./untrusted";
 
 export const ClassificationSchema = z.object({
   type: z.enum(EMAIL_TYPES),
@@ -12,7 +13,7 @@ export const ClassificationSchema = z.object({
 });
 export type Classification = z.infer<typeof ClassificationSchema>;
 
-const SYSTEM = `You triage a job seeker's inbox. Classify ONE email about the job seeker's own job search.
+export const CLASSIFY_SYSTEM = `You triage a job seeker's inbox. Classify ONE email about the job seeker's own job search.
 
 Types:
 - confirmation: an application was received/submitted ("thanks for applying", "we received your application").
@@ -27,7 +28,8 @@ Rules:
 - Give the company's plain name ("Databricks"), never an email domain ("databricks.com"), a person's name, or a marketing phrase from the subject.
 - If the company or role is not stated, use an empty string — never "unknown" or "not specified".
 - Job-alert emails listing many jobs are "other".
-- Be conservative: if unsure, lower the confidence.`;
+- Be conservative: if unsure, lower the confidence.
+${UNTRUSTED_TEXT_RULE}`;
 
 // How much of each email body the classifier reads. The job details are almost always near
 // the top; a local model is much faster with a shorter prompt.
@@ -63,5 +65,5 @@ export function normalizeClassification(raw: unknown): Classification | null {
 }
 
 export async function classifyEmail(m: ParsedMessage): Promise<Classification | null> {
-  return normalizeClassification(await json(ClassificationSchema, SYSTEM, emailPrompt(m)));
+  return normalizeClassification(await json(ClassificationSchema, CLASSIFY_SYSTEM, emailPrompt(m)));
 }
