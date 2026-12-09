@@ -119,7 +119,7 @@ export function toOpenAiMessages(system: string, messages: AgentRequest["message
       out.push({ role: "assistant", content: text || null, ...(calls.length ? { tool_calls: calls } : {}) });
       continue;
     }
-    for (const b of m.content) {
+    for (const b of Array.isArray(m.content) ? m.content : []) { // a system message's content may be absent (SDK 1.x)
       if (b.type === "tool_result") out.push({ role: "tool", tool_call_id: b.tool_use_id, content: resultText(b.content) });
       else if (b.type === "text") out.push({ role: "user", content: b.text });
     }
