@@ -10,7 +10,7 @@ export const reply = (...content: unknown[]): AgentReply => ({ stop_reason: cont
 export const lastResult = (req: AgentRequest): string => {
   const m = req.messages.at(-1)!;
   if (typeof m.content === "string") return m.content;
-  const r = m.content.find((b) => b.type === "tool_result") as { content?: unknown } | undefined;
+  const r = (Array.isArray(m.content) ? m.content : []).find((b) => b.type === "tool_result") as { content?: unknown } | undefined;
   return String(r?.content ?? "");
 };
 
