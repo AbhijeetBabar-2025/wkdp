@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { setAnswer } from "../../src/apply/answers";
 
 await vi.hoisted(async () => {
   const [fs, os, path] = await Promise.all([import("node:fs"), import("node:os"), import("node:path")]);
@@ -44,6 +45,7 @@ const runRow = (runId: number | null) => get<{ adapter: string; fields_json: str
 beforeAll(async () => {
   browser = await chromium.launch({ headless: true });
   await seed();
+  setAnswer("email", "a@example.com"); // the address the scripted agent types (outputCheck only lets the candidate's own through)
   setPref("dry_run_until", "2000-01-01T00:00:00.000Z");
 });
 afterAll(() => browser.close());

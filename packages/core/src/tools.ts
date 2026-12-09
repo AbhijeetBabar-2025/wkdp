@@ -2,6 +2,7 @@ import { write } from "./llm";
 import { loadSkill } from "./skills";
 import { candidateContext } from "./profile";
 import { addEvent, getApplication, updateFields } from "./applications";
+import { UNTRUSTED_TEXT_RULE } from "./untrusted";
 
 // ResumeSkills-powered helpers on an application. Each needs the pasted job description.
 
@@ -14,7 +15,8 @@ export type ToolKey = keyof typeof TOOLS;
 
 export const OUTPUT_RULES = `Work non-interactively: do not ask follow-up questions; make reasonable assumptions and mark anything the candidate must verify with [brackets].
 Never invent experience, employers, degrees or metrics that are not in the candidate's materials.
-Format the answer as clean Markdown.`;
+Format the answer as clean Markdown.
+${UNTRUSTED_TEXT_RULE}`;
 
 export async function runTool(applicationId: number, key: ToolKey): Promise<void> {
   const app = getApplication(applicationId);

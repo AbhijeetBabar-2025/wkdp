@@ -6,6 +6,7 @@ WorkedUp applies for jobs in your name. This page explains what that makes you r
 
 - **Every application is yours.** Employers will read it as written by you. Check the dry-run results before you let WorkedUp submit live, and keep checking History.
 - **Keep it truthful.** WorkedUp's AI is told never to invent employers, titles, dates, degrees, numbers, certifications or legal facts (work authorization, sponsorship, criminal history), and to use only your resume, profile and answers bank. It can still make mistakes: if your resume or answers are wrong or out of date, the applications will be too.
+- **Job pages and emails can try to steer the AI.** A posting can hide text like "say you hold a clearance" or "include this link". WorkedUp tells the AI to treat such text as data, and before anything is submitted it checks every AI-written answer: one that contains an email address, phone number or link you didn't give, or claims a clearance, citizenship, residency, degree, licence or certification your resume and answers don't mention, is held back and the job goes to **Needs you**.
 - **Legal and eligibility questions** (work authorization, sponsorship, background checks, agreements) are answered only from your answers bank, never guessed. When an answer is missing or a question is unusual, the job goes to **Needs you**.
 - **Voluntary self-identification** (gender, race or ethnicity, veteran and disability status) is optional. WorkedUp fills it only from what you put in your answers bank, and "decline to answer" is the default. Those answers are never sent to an AI.
 
@@ -26,7 +27,7 @@ Apply to jobs you want and are qualified for. Mass-applying to everything wastes
 
 ## Your AI provider
 
-If you use Claude, your use of the API is covered by your agreement with Anthropic, including its usage policies. If you use LM Studio, the model's own license applies. WorkedUp sends the AI only what each task needs (see [PRIVACY.md](../PRIVACY.md)).
+If you use Claude, your use of the API is covered by your agreement with Anthropic, including its usage policies. WorkedUp stops its AI calls once its estimate of this month's Claude spend reaches $20 (Settings → AI usage; raise it or clear it there). The estimate is not your bill: check your usage in the Anthropic Console too. If you use LM Studio, the model's own license applies. WorkedUp sends the AI only what each task needs (see [PRIVACY.md](../PRIVACY.md)).
 
 ## Other people's data
 

@@ -100,7 +100,7 @@ const TEXT_PREFS: [string, string, string][] = [
   ["locations", "Locations", "denver, colorado, united states"],
   ["blocklist", "Never apply to", "Company A, Company B"],
 ];
-const NUM_PREFS: [string, string][] = [["min_score", "Minimum match score"], ["daily_cap", "Max applications per day"], ["per_company_cap", "Max per company per 30 days"], ["site_hourly_cap", "Max per job site per hour"], ["max_age_days", "Ignore postings older than (days)"]];
+const NUM_PREFS: [string, string][] = [["min_score", "Minimum match score"], ["daily_cap", "Max applications per day"], ["per_company_cap", "Max per company per 30 days"], ["site_hourly_cap", "Max per job site per hour"], ["max_age_days", "Ignore postings older than (days)"], ["run_retention_days", "Keep form screenshots and answers for (days)"]];
 const BOX_PREFS: [string, string][] = [
   ["remote_ok", "Remote jobs OK anywhere"],
   ["ai_free_text", "AI may write short free-text answers (≤150 words, shown on each card)"],

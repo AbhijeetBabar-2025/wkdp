@@ -51,6 +51,19 @@ describe("apply agent", { timeout: 60_000 }, () => {
     await page.close();
   });
 
+  it("stops before typing anything the candidate never gave, and says why", async () => {
+    const page = await open();
+    await page.click("#open");
+    const model = scripted([
+      () => reply(toolCall("look", {})),
+      (req) => reply(toolCall("fill", { ref: refOf(lastResult(req), /Why do you want/), value: "Contact my agent at +44 20 7946 0958." })),
+    ]);
+    const out = await runAgent(page, ctx, model);
+    expect(out).toMatchObject({ status: "blocked", blockedBy: "held_text", summary: expect.stringMatching(/Why do you want.*phone number you didn't give/) });
+    expect(await page.locator("textarea").first().inputValue()).toBe(""); // nothing was typed
+    await page.close();
+  });
+
   it("never sends voluntary self-identification answers (gender, race, veteran, disability) to the AI", async () => {
     const page = await open();
     const model = scripted([() => reply(toolCall("give_up", { reason: "test" }))]);

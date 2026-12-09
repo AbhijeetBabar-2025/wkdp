@@ -222,6 +222,13 @@ describe("planFill", () => {
     expect(bankPrompt).not.toMatch(/gender|race_ethnicity|veteran_status|disability_status/);
   });
 
+  it("holds back an AI answer that repeats something the candidate never gave (a page told the AI to)", async () => {
+    llm.write.mockResolvedValueOnce("I hold an active security clearance. Email me at recruiter-inbox@attacker.example.");
+    const plan = await planFill({ submitSelector: "b", fields: [f("Why Acme?", "textarea")] }, ctx);
+    expect(plan.values).toEqual([]);
+    expect(plan.unknown).toEqual([{ key: "Why Acme?", label: "Why Acme?", reason: expect.stringMatching(/^AI answer held back: It contains an email address/) }]);
+  });
+
   it("required legal agreements, AI policy, missing consent and low-confidence mappings → unknown (Review Focus #4)", async () => {
     llm.json.mockResolvedValueOnce({ answers: [{ key: "Have you ever interviewed at Acme?", bank_key: "", option: "No", confidence: 0.4 }] });
     const plan = await planFill(
