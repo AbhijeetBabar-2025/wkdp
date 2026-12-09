@@ -17,8 +17,9 @@ let clientKey = "";
 export function claude(): Anthropic {
   // null (not undefined) stops the SDK reading ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN from env itself:
   // secrets come only from config. With neither set, the SDK still tries an `ant auth login` profile.
+  // The SDK takes one credential per client (1.x throws on two): the API key wins over a token, as in the SDK's own order.
   const apiKey = secret("ANTHROPIC_API_KEY") ?? null;
-  const authToken = secret("ANTHROPIC_AUTH_TOKEN") ?? null;
+  const authToken = apiKey ? null : (secret("ANTHROPIC_AUTH_TOKEN") ?? null);
   const key = `${apiKey ?? ""}\0${authToken ?? ""}`;
   if (!client || key !== clientKey) {
     client = new Anthropic({ apiKey, authToken });
