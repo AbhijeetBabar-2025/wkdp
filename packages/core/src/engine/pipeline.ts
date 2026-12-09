@@ -19,6 +19,7 @@ import { provider } from "../llm";
 import { termsAccepted } from "../terms";
 import { siteAtLimit } from "./pacing";
 import { AiLimitError, aiLimitReached } from "../usage";
+import { pruneOldRuns } from "./retention";
 
 const sleepMs = (ms: number) => new Promise<void>((r) => setTimeout(r, ms).unref());
 const politePause = () => 30_000 + Math.floor(Math.random() * 60_000); // 30–90 s
@@ -207,6 +208,7 @@ const g = globalThis as unknown as { __jhEngineRunning?: Set<number> };
 export function prepareTick() {
   recoverInterruptedRuns();
   ensureDryRunWindow();
+  pruneOldRuns();
 }
 
 /** One full cycle for the current account: discover → match → apply. Never overlaps itself for the same account. */

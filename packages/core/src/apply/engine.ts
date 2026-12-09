@@ -109,6 +109,8 @@ function agentBlockedReason(r: Extract<AgentResult, { status: "blocked" }>, guid
       return { result: "skipped", reason: "Posting is closed" };
     case "missing_info":
       return { result: "needs_you", reason: `Missing: ${r.missing.length ? r.missing.join("; ") : r.summary}` };
+    case "held_text":
+      return { result: "needs_you", reason: `AI answer held back, check it yourself: ${r.summary}` };
     case "left_site":
       return { result: "needs_you", reason: `AI agent stopped: ${r.summary}` };
     default:
