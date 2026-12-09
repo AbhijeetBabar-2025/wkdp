@@ -5,7 +5,7 @@ Every push to `main` and every pull request runs `.github/workflows/ci.yml`:
 | Job | Runs on | What it checks |
 |---|---|---|
 | verify | GitHub-hosted | type check, lint, unit + feature + security tests with a coverage floor, production build, then HTTP security tests and real-browser UI↔backend flows against that build |
-| core-on-electron | GitHub-hosted | runs the `core` and `desktop` vitest projects on the pinned Electron 44's bundled Node 24 (`ELECTRON_RUN_AS_NODE=1`), proving the core works inside the Mac app |
+| core-on-electron | GitHub-hosted | runs the `core` and `desktop` vitest projects on the pinned Electron 45's bundled Node 24 (`ELECTRON_RUN_AS_NODE=1`), proving the core works inside the Mac app |
 | desktop-launch | GitHub-hosted macOS | builds the Mac app and drives it with Playwright (`npm run test:desktop`): usage notice, Setup, bridge, screens |
 | security | GitHub-hosted | gitleaks (leaked secrets in history), Semgrep (OWASP / Node / React / secrets rules, fails on ERROR), `npm audit` (fails on high/critical) |
 | sonarqube | your Mac mini (self-hosted runner), pushes to `main` only, never pull requests | SonarQube analysis + quality gate (bugs, vulnerabilities, security hotspots, duplication, coverage) |

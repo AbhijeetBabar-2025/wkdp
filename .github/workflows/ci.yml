@@ -54,7 +54,7 @@ jobs:
           if-no-files-found: ignore
 
   core-on-electron:
-    name: core-on-electron (Electron 44 / Node 24)
+    name: core-on-electron (Electron 45 / Node 24)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
