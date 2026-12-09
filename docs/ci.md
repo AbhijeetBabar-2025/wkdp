@@ -10,6 +10,8 @@ Every push to `main` and every pull request runs `.github/workflows/ci.yml`:
 | security | GitHub-hosted | gitleaks (leaked secrets in history), Semgrep (OWASP / Node / React / secrets rules, fails on ERROR), `npm audit` (fails on high/critical) |
 | sonarqube | your Mac mini (self-hosted runner), pushes to `main` only, never pull requests | SonarQube analysis + quality gate (bugs, vulnerabilities, security hotspots, duplication, coverage) |
 
+Every push to `main` also runs `.github/workflows/notify-mirror.yml`, which tells the maintainer's private mirror to copy `main` (one way, public to private). It does nothing unless the `SYNC_TOKEN` and `SYNC_TARGET` secrets are set, so forks skip it.
+
 Pushing a tag like `v0.2.0` runs `.github/workflows/release.yml`: the same checks on macOS, then the unsigned `.dmg` and its SHA-256 sum are published on a GitHub Release. The tag must match `apps/desktop/package.json`'s version.
 
 ## One-time SonarQube setup (Mac mini)

@@ -1,0 +1,30 @@
+# After every push to main, tells the maintainer's private mirror to copy main (one way: this public repo
+# is the source; the mirror never pushes back). Does nothing unless both secrets are set, so forks and
+# anyone else's copy of this repo skip it.
+#   SYNC_TARGET  the mirror repo, owner/name (kept in a secret so it isn't published)
+#   SYNC_TOKEN   a fine-grained token for that repo only, with Contents read/write (needed to send the event)
+name: notify-mirror
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.repository == 'AbhijeetBabar-2025/wkdp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send the mirror a repository_dispatch
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          TARGET: ${{ secrets.SYNC_TARGET }}
+        run: |
+          if [ -z "$GH_TOKEN" ] || [ -z "$TARGET" ]; then
+            echo "No mirror configured (SYNC_TOKEN / SYNC_TARGET unset); nothing to do."
+            exit 0
+          fi
+          gh api "repos/$TARGET/dispatches" -f event_type=wkdp-main -f "client_payload[sha]=$GITHUB_SHA"
+          echo "Mirror notified of ${GITHUB_SHA:0:7}."
