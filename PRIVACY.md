@@ -15,7 +15,7 @@ Everything is stored on your computer only.
 | Job postings, match scores, applications and their status, interview notes | Your board and history |
 | Job-related emails from Gmail: sender, subject, a short snippet and how they were classified (not whole mailboxes) | To keep applications up to date |
 | Draft replies | Shown to you; sent only when you click Send |
-| Each application run: the fields filled, AI-written answers, a screenshot of the form, the result | The History screen, and so you can check what was sent |
+| Each application run: the fields filled, AI-written answers, a screenshot of the form, the result | The History screen, and so you can check what was sent. After 90 days (Preferences → Keep form screenshots and answers for) the screenshots and filled-in values are deleted; the outcome stays, because History and the pacing limits use it |
 | AI usage: token counts and estimated cost per call | Settings → AI usage, and the monthly limit |
 | A browser profile for the engine's own Chromium | So sites you sign in to (for example Workday) stay signed in |
 | Your keys: the AI key, the Google client and Gmail tokens | To use the services you connect |

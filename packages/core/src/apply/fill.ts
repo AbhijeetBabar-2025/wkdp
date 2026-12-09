@@ -8,6 +8,7 @@ import { OUTPUT_RULES } from "../tools";
 import { HONESTY_RULES } from "../match/matcher";
 import { answersForAi } from "./answers";
 import { chooseOption, classifyField } from "./classifyField";
+import { checkAiText } from "./outputCheck";
 import { isUsOrUnknownLocation } from "./location";
 import type { FillPlan, FillValue, FormField, FormSchema } from "./types";
 
@@ -79,7 +80,8 @@ async function freeText(field: FormField, ctx: FillContext): Promise<string> {
   return trimWords(text, MAX_WORDS);
 }
 
-async function coverLetterFile(ctx: FillContext, key: string): Promise<string> {
+/** The cover letter as a file in workDir, or why it was held back (checkAiText). */
+async function coverLetterFile(ctx: FillContext, key: string): Promise<{ file: string } | { held: string }> {
   const text = await write(
     `${HONESTY_RULES}\n\n${OUTPUT_RULES}\nOutput plain text (no Markdown), under 300 words.\n\n---\n\n${loadSkill("cover-letter-generator")}`,
     `${ctx.candidate}\n\n=== Job: ${ctx.job.title} at ${ctx.job.company} ===\n${ctx.job.description.slice(0, 5000)}`,
@@ -87,8 +89,10 @@ async function coverLetterFile(ctx: FillContext, key: string): Promise<string> {
   );
   fs.mkdirSync(ctx.workDir, { recursive: true });
   const file = path.join(ctx.workDir, `cover-letter-${key.replace(/[^\w-]/g, "_")}.txt`);
+  const held = checkAiText(text, ctx);
+  if (held) return { held };
   fs.writeFileSync(file, text.replace(/[#*_`]/g, ""));
-  return file;
+  return { file };
 }
 
 export async function planFill(schema: FormSchema, ctx: FillContext): Promise<FillPlan> {
@@ -96,6 +100,12 @@ export async function planFill(schema: FormSchema, ctx: FillContext): Promise<Fi
   const add = (f: FormField, value: string | string[], source: FillValue["source"]) => plan.values.push({ key: f.key, label: f.label, value, source });
   const miss = (f: FormField, reason: string) => {
     if (f.required) plan.unknown.push({ key: f.key, label: f.label, reason });
+  };
+  /** AI-written text goes in only when it repeats nothing the candidate didn't give; otherwise the job needs them. */
+  const addAi = (f: FormField, text: string, source: FillValue["source"]) => {
+    const held = checkAiText(text, ctx);
+    if (held) miss(f, `AI answer held back: ${held}`);
+    else add(f, text, source);
   };
   const toMap: FormField[] = [];
   const usJob = isUsOrUnknownLocation(ctx.jobLocation);
@@ -119,9 +129,11 @@ export async function planFill(schema: FormSchema, ctx: FillContext): Promise<Fi
           if (!ctx.aiFreeText) {
             miss(f, "Cover letter needed (AI free text is off)");
           } else if (f.type === "file") {
-            add(f, await coverLetterFile(ctx, f.key), "cover_letter");
+            const r = await coverLetterFile(ctx, f.key);
+            if ("held" in r) miss(f, `AI cover letter held back: ${r.held}`);
+            else add(f, r.file, "cover_letter");
           } else {
-            add(f, (await freeText({ ...f, label: "Write a short cover letter" }, ctx)).trim(), "cover_letter");
+            addAi(f, (await freeText({ ...f, label: "Write a short cover letter" }, ctx)).trim(), "cover_letter");
           }
         }
         break;
@@ -160,7 +172,7 @@ export async function planFill(schema: FormSchema, ctx: FillContext): Promise<Fi
       }
       case "free_text":
         if (!f.required) break; // optional free text is never AI-written
-        if (ctx.aiFreeText) add(f, await freeText(f, ctx), "ai_text");
+        if (ctx.aiFreeText) addAi(f, await freeText(f, ctx), "ai_text");
         else miss(f, "Free-text answer needed (AI free text is off)");
         break;
       case "question":

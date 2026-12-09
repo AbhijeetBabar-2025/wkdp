@@ -3,10 +3,12 @@ import { json, provider } from "../llm";
 import { loadSkill } from "../skills";
 import { listResumes } from "../resumes";
 import { pickResume } from "./resumePick";
+import { UNTRUSTED_TEXT_RULE } from "../untrusted";
 
 export const HONESTY_RULES = `RULES (highest priority):
 - Never invent employers, titles, dates, degrees, metrics, certifications, or legal facts (work authorization, sponsorship, criminal history, agreements).
-- Use only facts present in the candidate's resume/profile/answers. If information is missing, say so instead of guessing.`;
+- Use only facts present in the candidate's resume/profile/answers. If information is missing, say so instead of guessing.
+${UNTRUSTED_TEXT_RULE}`;
 
 const MATCH_RULES = `${HONESTY_RULES}
 
