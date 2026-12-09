@@ -106,6 +106,15 @@ describe("modules read config when called", () => {
     expect(claude()).toBe(claude());
     expect(claude().apiKey).toBe("k2");
   });
+  it("with both an API key and a token saved, the client holds one credential: the API key (SDK 1.x allows only one)", async () => {
+    const { claude } = await import("../src/claude");
+    configureCore({ secrets: { get: (n) => ({ ANTHROPIC_API_KEY: "key", ANTHROPIC_AUTH_TOKEN: "tok" } as Record<string, string>)[n] } });
+    const c = claude();
+    expect(c.apiKey).toBe("key");
+    expect(c.authToken).toBeNull();
+    configureCore({ secrets: { get: (n) => (n === "ANTHROPIC_AUTH_TOKEN" ? "tok" : undefined) } });
+    expect(claude().authToken).toBe("tok");
+  });
   it("the Anthropic client never falls back to env keys when secrets are overridden", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "env-key");
     const { claude, claudeConfigured } = await import("../src/claude");

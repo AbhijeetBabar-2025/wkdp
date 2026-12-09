@@ -50,7 +50,7 @@
     "./usage": "./src/usage.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.131.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "googleapis": "^183.0.0",
     "mammoth": "^1.13.0",
     "pdf-parse": "^2.4.5",
