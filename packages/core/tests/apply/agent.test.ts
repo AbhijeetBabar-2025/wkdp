@@ -51,6 +51,21 @@ describe("apply agent", { timeout: 60_000 }, () => {
     await page.close();
   });
 
+  it("never sends voluntary self-identification answers (gender, race, veteran, disability) to the AI", async () => {
+    const page = await open();
+    const model = scripted([() => reply(toolCall("give_up", { reason: "test" }))]);
+    const eeo = { gender: "Woman", race_ethnicity: "Two or more races", veteran_status: "Not a protected veteran", disability_status: "Yes, I have a disability" };
+    await runAgent(page, { ...ctx, answers: { ...ctx.answers, ...eeo } }, model).catch(() => null);
+    const sent = JSON.stringify(model.requests[0]);
+    const block = /<candidate_answers>([\s\S]*?)<\/candidate_answers>/.exec(sent)?.[1] ?? "";
+    expect(block).toContain("first_name: Ada"); // the other answers still go
+    for (const [k, v] of Object.entries(eeo)) {
+      expect(block).not.toContain(k); // the instructions themselves mention these topics, so check the answers block
+      expect(sent).not.toContain(v); // and the values appear nowhere
+    }
+    await page.close();
+  });
+
   it("fills a form across a reveal step and a shadow root, then hands the submit control back", async () => {
     const page = await open();
     const model = fillsAgentForm();

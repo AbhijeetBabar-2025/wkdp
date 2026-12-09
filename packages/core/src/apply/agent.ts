@@ -3,6 +3,7 @@ import type { Page } from "playwright";
 import { z } from "zod";
 import { guideHostAllowed, type Guide } from "./guides";
 import { hasVisibleChallenge } from "./dom";
+import { answersForAi } from "./answers";
 
 // The apply agent: an AI fills an application form step by step through a few browser tools, guided by
 // the site's guide. It never submits: the final control is named in finish_form and the engine clicks it,
@@ -201,8 +202,8 @@ const safeHost = (u: string) => {
 
 export async function runAgent(page: Page, ctx: AgentContext, model: AgentModel): Promise<AgentResult> {
   const filled: AgentFilled[] = [];
-  const answers = Object.entries(ctx.answers)
-    .filter(([, v]) => v)
+  // Voluntary self-identification answers never go to the AI (it declines those questions anyway).
+  const answers = Object.entries(answersForAi(ctx.answers))
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
   const messages: Anthropic.Beta.BetaMessageParam[] = [

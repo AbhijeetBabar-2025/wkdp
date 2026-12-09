@@ -7,7 +7,7 @@
 - **Careful by default.** Nothing is submitted until you accept a short usage notice. Then: a 7-day dry run, at most 15 applications a day, 2 per company per 30 days and 4 per job site per hour, one at a time with a pause between, a History of every run, and **Needs you** for anything uncertain (CAPTCHAs, legal questions, missing answers).
 - **Two ways to run it:** the Mac app (menu bar, no sign-in) or the web app (`npm run dev`; several people can share one install, each with a private account).
 
-> **Use it responsibly.** You are responsible for every application sent in your name. Some job sites' terms forbid automated applications: check the terms of the sites you use. WorkedUp is provided as is, without warranty (Apache License 2.0).
+> **Use it responsibly.** You are responsible for every application sent in your name. Some job sites' terms forbid automated applications: check the terms of the sites you use. WorkedUp is provided as is, without warranty (Apache License 2.0). Read [Responsible use](docs/RESPONSIBLE_USE.md) and [Privacy](PRIVACY.md) before you start.
 
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Built with ideas from [AIHawk](https://github.com/feder-cr/Jobs_Applier_AI_Agent) and the [ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) prompts (see [NOTICE](NOTICE)); part of the Krantikari mission of making complex systems simple for everyone.
 
@@ -177,8 +177,8 @@ Key files:
 
 ## Privacy
 
-WorkedUp has no telemetry, analytics or crash reporting. Nothing about you or your use reaches the project. To report a bug, open a GitHub issue (remove personal details from logs and screenshots first). To report a security problem, see [SECURITY.md](SECURITY.md).
+WorkedUp has no telemetry, analytics or crash reporting. Nothing about you or your use reaches the project. What it stores, what it sends and to whom, and how to delete it: [PRIVACY.md](PRIVACY.md). To report a bug, open a GitHub issue (remove personal details from logs and screenshots first). To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-Apache License 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). The vendored ResumeSkills prompts in `packages/core/skills/` keep their MIT license.
+Apache License 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). The vendored ResumeSkills prompts in `packages/core/skills/` keep their MIT license. The Mac app lists every bundled package's license in `THIRD_PARTY_LICENSES.txt` (Setup → Open-source licenses), generated at build time by `apps/desktop/scripts/licenses.mjs`.

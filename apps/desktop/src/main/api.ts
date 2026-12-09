@@ -32,6 +32,8 @@ export type ApiDeps = {
   /** Shows the system file dialog; null when the person cancels. */
   pickResumeFile: () => Promise<{ filename: string; buf: Buffer } | null>;
   openExternal: (url: string) => Promise<void> | void;
+  /** Opens THIRD_PARTY_LICENSES.txt in the default text viewer; resolves to an error message, or "" on success. */
+  openLicenses: () => Promise<string>;
 };
 
 const STATES: PostingState[] = ["new", "filtered", "matched", "queued", "dry_run", "applied", "needs_you", "skipped", "check_manually"];
@@ -217,6 +219,10 @@ export function createApi(deps: ApiDeps) {
       if (obj(arg).version !== TERMS_VERSION) return fail("The notice changed while it was open. Read it again, then accept.");
       acceptTerms();
       return ok("Thanks. WorkedUp can now fill and send applications, starting with a 7-day dry run.");
+    },
+    async openLicenses() {
+      const err = await deps.openLicenses();
+      return err ? fail(`Couldn't open the license list: ${err}`) : ok();
     },
     async history() {
       return ok(listRuns(200));
