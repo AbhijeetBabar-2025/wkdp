@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Neo-brutalist tokens, after loot-drop.io */
+@theme inline {
+  --color-cream: #fdfbf7;
+  --color-ink: #0a0a0a;
+  --color-muted: #666666;
+  --color-line: #e5e5e5;
+  --color-mustard: #eab308;
+  --color-orange: #ff6b00;
+  --color-orange-soft: #fff0e5;
+  --color-green: #00c853;
+  --color-green-soft: #e5fff0;
+  --color-red: #b91c1c;
+  --color-red-soft: #ffe5e5;
+  --color-blue: #2979ff;
+  --color-blue-soft: #e5f0ff;
+  --color-gold-soft: #fff6d6;
+  --color-ghost: #9ca3af;
+  --color-ghost-soft: #f1f1ee;
+  --color-pink: #ff4081;
+  --font-sans: var(--font-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --shadow-hard: 4px 4px 0 #0a0a0a;
+  --shadow-hard-sm: 2px 2px 0 #0a0a0a;
+  --shadow-hard-lg: 8px 8px 0 #0a0a0a;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .card {
+    @apply border-[3px] border-ink bg-white shadow-hard;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border-[3px] border-ink bg-white px-4 py-2 font-mono text-sm font-bold uppercase tracking-wide shadow-hard transition-[transform,box-shadow] duration-100 select-none;
+  }
+  .btn:hover:not(:disabled) {
+    @apply translate-x-[2px] translate-y-[2px] shadow-hard-sm;
+  }
+  .btn:active:not(:disabled) {
+    @apply translate-x-[4px] translate-y-[4px] shadow-none;
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .btn-primary { @apply bg-mustard; }
+  .btn-ink { @apply bg-ink text-cream; }
+  .btn-danger { @apply bg-red text-white; }
+  .btn-sm { @apply px-2.5 py-1 text-xs shadow-hard-sm; }
+  .btn-sm:hover:not(:disabled) { @apply translate-x-[1px] translate-y-[1px] shadow-none; }
+
+  .input {
+    @apply w-full border-[3px] border-ink bg-white px-3 py-2 font-sans text-base outline-none focus:bg-gold-soft;
+  }
+  .label {
+    @apply mb-1 block font-mono text-xs font-bold uppercase tracking-widest;
+  }
+  .tag {
+    @apply inline-flex items-center gap-1 border-2 border-ink px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider;
+  }
+  .kicker {
+    @apply font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted;
+  }
+
+  /* Status palette: applied = green, rejected = red */
+  .st-applied { --st: var(--color-green); --st-soft: var(--color-green-soft); }
+  .st-rejected { --st: var(--color-red); --st-soft: var(--color-red-soft); }
+  .st-interviewing { --st: var(--color-blue); --st-soft: var(--color-blue-soft); }
+  .st-offer { --st: var(--color-mustard); --st-soft: var(--color-gold-soft); }
+  .st-contacted { --st: var(--color-orange); --st-soft: var(--color-orange-soft); }
+  .st-ghosted { --st: var(--color-ghost); --st-soft: var(--color-ghost-soft); }
+  .st-card { background: var(--st-soft); border-left-width: 12px; border-left-color: var(--st); }
+  .st-tag { background: var(--st); color: #fff; }
+  .st-offer .st-tag, .st-tag.st-offer { color: var(--color-ink); }
+
+  .prose-brut h1, .prose-brut h2, .prose-brut h3 { @apply mt-4 mb-2 font-bold; }
+  .prose-brut h1 { @apply text-xl; }
+  .prose-brut h2 { @apply text-lg; }
+  .prose-brut ul { @apply ml-5 list-disc; }
+  .prose-brut ol { @apply ml-5 list-decimal; }
+  .prose-brut p { @apply my-2; }
+  .prose-brut table { @apply my-2 border-collapse text-sm; }
+  .prose-brut td, .prose-brut th { @apply border-2 border-ink px-2 py-1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

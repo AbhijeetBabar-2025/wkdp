@@ -1,0 +1,105 @@
+{
+ "offset": 0,
+ "limit": 2,
+ "totalFound": 5120,
+ "content": [
+  {
+   "id": "744000165835486",
+   "name": "Produktionsmitarbeiter Metalltechnik (w/m/div.)",
+   "uuid": "6d0fb578-b71f-4e92-b2be-cab15ab2688a",
+   "jobAdId": "5036754c-6423-455b-8446-87c70bfbb8fa",
+   "defaultJobAd": true,
+   "refNumber": "REF299912X",
+   "company": {
+    "identifier": "BoschGroup",
+    "name": "Bosch Group"
+   },
+   "releasedDate": "2026-12-07T20:31:46.197Z",
+   "location": {
+    "city": "Bischofshofen",
+    "region": "Salzburg",
+    "country": "at",
+    "address": "Haldenweg 7",
+    "postalCode": "5500",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "47.39586850000001",
+    "longitude": "13.2179501",
+    "fullLocation": "Bischofshofen, Salzburg, Austria"
+   },
+   "industry": {
+    "id": "mechanical_engineering",
+    "label": "Mechanical Or Industrial Engineering"
+   },
+   "department": {},
+   "function": {
+    "id": "production",
+    "label": "Production"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings/744000165835486",
+   "language": {
+    "code": "de",
+    "label": "German",
+    "labelNative": "Deutsch"
+   }
+  },
+  {
+   "id": "744000165836199",
+   "name": "Head of Information Security and Privacy - MX",
+   "uuid": "9f1ae237-8f59-4750-bb90-a4a062d00ed9",
+   "jobAdId": "9537aa4a-9d19-4a02-abe7-d9571fda2d33",
+   "defaultJobAd": true,
+   "refNumber": "REF302386V",
+   "company": {
+    "identifier": "BoschGroup",
+    "name": "Bosch Group"
+   },
+   "releasedDate": "2026-12-07T20:29:21.210Z",
+   "location": {
+    "city": "Ciudad de México",
+    "region": "CDMX",
+    "country": "mx",
+    "address": "Calle Guillermo Gonzalez Camarena",
+    "postalCode": "01376",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "19.3666022",
+    "longitude": "-99.2638533",
+    "fullLocation": "Ciudad de México, CDMX, Mexico"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings/744000165836199",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

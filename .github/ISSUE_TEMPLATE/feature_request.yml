@@ -1,0 +1,22 @@
+name: Idea or feature
+description: Suggest something WorkedUp should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The job-hunt problem, in your words.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This keeps the user in control (nothing is sent without their say-so, no CAPTCHA bypass, no scraping LinkedIn or Indeed).
+          required: true

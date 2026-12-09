@@ -1,0 +1,34 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Remove personal details (names, emails, resumes, keys) from anything you paste. For a security problem, use Security → Report a vulnerability instead."
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Mac app, Web app, Both, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. …\n2. …"
+  - type: input
+    id: site
+    attributes:
+      label: Job site involved (if any)
+      placeholder: greenhouse.io, myworkdayjobs.com, …
+  - type: input
+    id: version
+    attributes:
+      label: WorkedUp version or commit

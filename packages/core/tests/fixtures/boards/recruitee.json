@@ -1,0 +1,38 @@
+{
+ "offers": [
+  {
+   "id": 2854395,
+   "slug": "product-owner-reporting",
+   "title": "Product Owner - Reporting",
+   "company_name": "bunq",
+   "location": "Amsterdam, Noord-Holland, Netherlands",
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "remote": false,
+   "hybrid": true,
+   "careers_url": "https://careers.bunq.com/o/product-owner-reporting",
+   "careers_apply_url": "https://careers.bunq.com/o/product-owner-reporting/c/new",
+   "description": "<p>bunq is expanding with full local branches in Ireland, Germany, Belgium, Spain, Austria and Portugal. Each one has to file its own regulatory reports, handle audits, and run PARPs (our Product Approval and Review Process, the risk check new products and significant changes pass before launch). As PO Reporting, you own all of it, across every country. You're the link between all the colleagues w",
+   "requirements": "<ul><li><p><strong>Stakeholder management:</strong> you get owners who don't report to you (finance, compliance, legal, engineering, branch managers) to deliver their part</p></li><li><p><strong>Project management:</strong> you run many tracks with fixed deadlines at once</p></li><li><p><strong>AI Builder:</strong> you've built fully working agents, not only prompts or skills, and can show the tas",
+   "published_at": "2026-12-03 13:26:40 UTC",
+   "status": "published"
+  },
+  {
+   "id": 2844268,
+   "slug": "branch-manager-france-italy",
+   "title": "Branch Manager France & Italy",
+   "company_name": "bunq",
+   "location": "Paris, Île-de-France, France",
+   "city": "Paris",
+   "country": "France",
+   "remote": false,
+   "hybrid": true,
+   "careers_url": "https://careers.bunq.com/o/branch-manager-france-italy",
+   "careers_apply_url": "https://careers.bunq.com/o/branch-manager-france-italy/c/new",
+   "description": "<p style=\"text-align:start;\">At bunq, we're on a mission to Make Life Easy for our users by creating the most user-centric banking experience out there. In France and Italy, that means being a bank that's truly here, not just on paper.</p><p style=\"text-align:start;\">That's where you come in. As our&nbsp;<strong>Branch Manager, France &amp; Italy</strong>, you'll be the person regulators in both c",
+   "requirements": "<ul><li><p>You've been the primary named contact for a financial regulator, and know what the ACPR or the Banca d'Italia expects in practice.</p></li><li><p>You've delivered a regulated entity setup, license change or passporting project to a hard external deadline.</p></li><li><p>You know French or Italian AML/CFT requirements in depth, are familiar with the other, and can turn requirements into ",
+   "published_at": "2026-11-27 15:40:24 UTC",
+   "status": "published"
+  }
+ ]
+}

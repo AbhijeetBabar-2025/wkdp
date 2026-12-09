@@ -1,0 +1,5 @@
+node_modules/
+.next/
+packages/core/skills/
+coverage/
+packages/core/tests/fixtures/

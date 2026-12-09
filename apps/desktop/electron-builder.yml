@@ -1,0 +1,33 @@
+# Unsigned macOS build (Apple Silicon), published on GitHub Releases by .github/workflows/release.yml.
+# Signing, notarisation and auto-update come later.
+appId: app.workedup.desktop
+productName: WorkedUp
+directories:
+  output: release
+files:
+  - dist/**
+  - package.json
+# The core's skills and site guides, read at run time (paths.ts points at Resources/skills; guides sit beside it).
+extraResources:
+  - from: ../../packages/core/skills
+    to: skills
+  - from: ../../packages/core/apply-guides
+    to: apply-guides
+# Playwright and pdf-parse load their own files and spawn processes: keep them outside the archive.
+asarUnpack:
+  - "**/node_modules/playwright/**"
+  - "**/node_modules/playwright-core/**"
+  - "**/node_modules/pdf-parse/**"
+  - "**/node_modules/pdfjs-dist/**"
+mac:
+  category: public.app-category.productivity
+  # The robot-fist logo on Apple's icon grid (assets/brand; regenerate with scripts/make-logo.py)
+  icon: assets/brand/workedup-app-icon-1024.png
+  target:
+    - target: dmg
+      arch: [arm64]
+  identity: null
+  extendInfo:
+    LSUIElement: false
+dmg:
+  title: WorkedUp

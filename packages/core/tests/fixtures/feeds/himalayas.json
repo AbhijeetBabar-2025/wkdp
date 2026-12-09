@@ -1,0 +1,84 @@
+{
+ "comments": "21/08/2026: Cursor pagination is now available and is the preferred way to page through the feed. Pass the nextCursor value from each response back as ?cursor=. It is faster than offset and will never return the same job twice. The offset parameter is deprecated and will be removed in a future release. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+ "updatedAt": 1796681676,
+ "offset": 0,
+ "limit": 2,
+ "totalCount": 125624,
+ "nextCursor": "MjAyNi0xMi0wN1QyMjoxMzozNC44NjMzMDdafDI2MjU4OTM",
+ "jobs": [
+  {
+   "title": "Analista de Atendimento ao Cliente",
+   "excerpt": "Buscamos um Analista de Atendimento ao Cliente para atuar em atividades relacionadas ao apoio na geração de novos negócios na área de Holding Familiar e Planejamento Sucessório.",
+   "companyName": "GARCIA DE OLIVEIRA ADVOGADOS ASSOCIADOS",
+   "companySlug": "garcia-de-oliveira-advogados-associados",
+   "companyLogo": "https://cdn-images.himalayas.app/fgh7lqq7h2se55bi3e9n2riv2nhv",
+   "employmentType": "Contractor",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Brazil"
+   ],
+   "timezoneRestrictions": [
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "categories": [
+    "Analista-De-Atendimento-Ao-Cliente",
+    "Suporte-Ao-Cliente",
+    "Analista-De-Servicio-Al-Cliente",
+    "Legal-Consultant"
+   ],
+   "parentCategories": [],
+   "description": "<p>Buscamos um Analista de Atendimento ao Cliente para atuar em atividades relacionadas ao apoio na geração de novos negócios na área de Holding Familiar e Planejamento Sucessório. Este profissional será responsável por interagir com clientes, discutir condições e esclarecer dúvidas sobre nossos serviços, sempre com foco em garantir a melhor experiência possível.</p><h3>Qualificações e Requisitos:</h3><ul>\n<li>Formação em Direito, com conhecimento básico na área de direito societário.</li>\n<li>Habilidade para comunicar-se de forma clara e eficaz.</li>\n<li>Vontade de aprender e se desenvolver no setor.</li>\n</ul><h3>Benefícios e Remuneração</h3><p>- Trabalho remoto integral, permitindo flexibilidade e um equilíbrio saudável entre vida pessoal e profissional.</p><p>- Bônus por metas atingidas, reconhecendo e recompensando seu esforço e dedicação.</p><h3>Ambiente de Trabalho</h3><p>Oferecemos um ambiente de alto desempenho, onde a busca pela excelência é constante. Valorizamos a inovação e a criatividade, incentivando nossos colaboradores a explorar novas ideias e soluções.</p><h3>Nossos Valores</h3><p>Cultivamos a confiança e estabilidade jurídica que todo negócio corporativo necessita para alcançar e se manter no ápice. Buscamos simplificação de negócios, objetividade e eficiência, ética e desenvolvimento de equipes.</p><h3>Candidate-se</h3><p>",
+   "pubDate": 1796681676,
+   "expiryDate": 1801865675,
+   "applicationLink": "https://himalayas.app/companies/garcia-de-oliveira-advogados-associados/jobs/analista-de-atendimento-ao-cliente?utm_source=api",
+   "guid": "https://himalayas.app/companies/garcia-de-oliveira-advogados-associados/jobs/analista-de-atendimento-ao-cliente"
+  },
+  {
+   "title": "Accounts Payable Supervisor",
+   "excerpt": "TJX AustraliaAt TJX Australia, every day brings new opportunities for growth, exploration, and achievement.",
+   "companyName": "TJX",
+   "companySlug": "tjx",
+   "companyLogo": "https://cdn-images.himalayas.app/ve3btonyr5x73g2mzoswosbl8h53",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Australia"
+   ],
+   "timezoneRestrictions": [
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5
+   ],
+   "categories": [
+    "Accounts-Payable-Supervisor",
+    "Accounts-Payable-Manager",
+    "Accounts-Payable-Lead",
+    "Accounts-Payable-Team-Lead"
+   ],
+   "parentCategories": [],
+   "description": "<a href=\"https://himalayas.app/companies/tjx\">TJX</a> Australia<p>At <a href=\"https://himalayas.app/companies/tjx\">TJX</a> Australia, every day brings new opportunities for growth, exploration, and achievement. You’ll be part of our vibrant team that embraces diversity, fosters collaboration, and prioritizes your development. Whether you’re working in our Processing Centers, Corporate Offices, or our TK Maxx Retail Stores, you’ll find abundant opportunities to learn, thrive, and make an impact. Come join our <a href=\"https://himalayas.app/companies/tjx\">TJX</a> family—a Fortune 100 company and the world’s leading off-price retailer.</p><h3>Job Description:</h3><p></p><p><b>Position Summary</b></p><p><b>Lead the Accounts Payable function, ensuring accurate, timely and compliant invoice processing, vendor management, and continuous improvement initiatives that enhance efficiency and service delivery.</b></p><b><br><h3>Key Responsibilities </h3>\n<h3>Accounts Payable Operations </h3>\n<ul>\n<li>Manage the day-to-day Accounts Payable operations, ensuring accurate invoice processing, regulatory compliance, supplier reconciliations</li>\n<li>Workload management, and performance reporting to support efficient service delivery.</li>\n</ul>\n<br><h3>Vendor Master Data Management </h3>\n<ul><li>Oversee vendor onboarding, setup, maintenance and changes within Oracle and Aptos. </li></ul>\n<ul><li>",
+   "pubDate": 1796681614,
+   "expiryDate": 1801865613,
+   "applicationLink": "https://himalayas.app/companies/tjx/jobs/accounts-payable-supervisor?utm_source=api",
+   "guid": "https://himalayas.app/companies/tjx/jobs/accounts-payable-supervisor"
+  }
+ ]
+}

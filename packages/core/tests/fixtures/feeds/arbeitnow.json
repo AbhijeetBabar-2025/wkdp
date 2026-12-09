@@ -1,0 +1,54 @@
+{
+ "data": [
+  {
+   "slug": "experte-kreditrisikobetreuung-credit-workout-gutersloh-129054",
+   "company_name": "Right Search",
+   "title": "Experte Kreditrisikobetreuung / Credit Workout (w/m/d)",
+   "description": "<p><strong>Expert Kreditrisikobetreuung / Credit Workout (w/m/d)</strong></p>\n<p><em>Gütersloh oder Herford – unbefristet, Vollzeit, Hybrid (2–3 Tage vor Ort), bis zu ca. 85.000€</em></p>\n<p>Du willst nicht nur Kredite bewerten, sondern komplexe Problemfälle eigenständig durchziehen – von der Verhandlung im Gläubigerausschuss bis zur Sicherheitenverwertung, mit echter Entscheidungsbefugnis und ohne lästige Genehmigungsketten?</p>\n<p>Hier geht es nicht um klassische Restrukturierungsberatung mit PowerPoint-Sanierungskonzepten. Hier geht es um Kreditabwicklung – harte Verhandlungen, Forderungsrückführung, Sicherheitenverwertung, Insolvenz. Echte Cases, echte Entscheidungen, echte Impact.</p>\n<p><strong>Unser Kunde</strong><br>Unser Kunde ist eine traditionsreiche Genossenschaftsbank mit über 170 Jahren Geschichte, rund 1.300 Mitarbeitenden und tiefer Verankerung in Ostwestfalen. Das Umfeld ist stabil, modern und flexibel zugleich – mit Vertrauensarbeitszeit, mobilem Arbeiten und dem Anspruch, die wirtschaftliche Prosperität der Region aktiv mitzugestalten. Ein leanes Senior-Team, komplexe Fälle mit echter Befugnis, langfristiger Arbeitgeber.</p>\n<p><strong>Warum dieser Job dich abholt</strong></p>\n<ul>\n<li>Du willst echte Verhandlungs- und Entscheidungsbefugnis, nicht nur Vorbereitung für andere</li>\n<li>Du hast keine Lust auf anonyme Großbank-Strukturen, sondern willst im Konsortium die Bank eigenständig vertreten</li>\n<li>",
+   "remote": false,
+   "url": "https://www.arbeitnow.com/jobs/companies/right-search/experte-kreditrisikobetreuung-credit-workout-gutersloh-129054",
+   "tags": [
+    "Credit Analysis"
+   ],
+   "job_types": [
+    "Unbefristeter arbeitsvertrag",
+    "berufserfahren"
+   ],
+   "location": "Gütersloh",
+   "created_at": 1796677241
+  },
+  {
+   "slug": "founder-associate-berlin-441556",
+   "company_name": "Mendato GmbH",
+   "title": "Founder Associate (m/w/d)",
+   "description": "<p>Mendato GmbH, Berlin-Friedrichshain (Frankfurter Allee 69). Vollzeit vor Ort in Berlin, kein Homeoffice.</p><p>Gehalt: 50.000 € fix pro Jahr.</p><p>Lerne Unternehmensaufbau direkt neben den Gründern.</p><p>Du willst lernen, wie man ein Unternehmen aufbaut, und zwar nicht aus Büchern, sondern direkt neben den Gründern? Heute steuern Reinigungsfirmen mit Mendato ihr ganzes Unternehmen. Und das ist erst der Anfang. Als Founder Associate siehst du jeden Bereich von innen.</p><h2>Deine Rolle</h2><ul><li>Du hältst den Gründern den Rücken frei: Backoffice, Organisation, Verträge</li><li>Du führst Erstgespräche mit Bewerbern und steuerst Projekte eigenständig</li><li>Du springst ein, wo es brennt: Telefon, Support, Vertrieb</li></ul><h2>Das bringst du mit</h2><ul><li>Du bist sehr strukturiert, zuverlässig und schnell im Kopf</li><li>Du kannst gut mit Menschen, am Telefon und im Gespräch</li><li>Für dich ist keine Aufgabe zu klein</li></ul><h2>Was du bekommst</h2><ul><li>Einblick in jeden Bereich eines wachsenden Softwareunternehmens</li><li>Intensive Zusammenarbeit mit den Gründern, du wirkst überall mit</li><li>Fixgehalt 50.000 €</li><li>Arbeitsplatz in Berlin (Frankfurter Allee 69, Friedrichshain), modernstes Equipment</li></ul><p>So läuft deine Bewerbung</p><p>1. Bewerben: Dauert 5 Minuten.</p><p>2. Persönlichkeitstest: Atilla schickt dir per Mail einen kurzen Test.</p><p>3. Telefonat: 20 Minuten zum Kennenlernen.</p><p>",
+   "remote": false,
+   "url": "https://www.arbeitnow.com/jobs/companies/mendato-gmbh/founder-associate-berlin-441556",
+   "tags": [
+    "Business Operations"
+   ],
+   "job_types": [
+    "Unbefristeter arbeitsvertrag",
+    "berufseinstieg"
+   ],
+   "location": "Berlin",
+   "created_at": 1796677240
+  }
+ ],
+ "links": {
+  "first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+  "last": null,
+  "prev": null,
+  "next": "https://www.arbeitnow.com/api/job-board-api?page=2"
+ },
+ "meta": {
+  "current_page": 1,
+  "current_page_url": "https://www.arbeitnow.com/api/job-board-api?page=1",
+  "from": 1,
+  "path": "https://www.arbeitnow.com/api/job-board-api",
+  "per_page": 300,
+  "to": 300,
+  "terms": "This is a free public API for jobs, please do not abuse. I would appreciate linking back to the site. By using the API, you agree to the terms of service present on Arbeitnow.com. For commercial use, please get in touch and propose a monthly fee in €. In general, donations are welcome: https://paypal.me/adithyasri",
+  "info": "Jobs are updated every hour and order by the `created_at` timestamp. Use `?page=` to paginate. Read more information here: https://www.arbeitnow.com/blog/job-board-api"
+ }
+}

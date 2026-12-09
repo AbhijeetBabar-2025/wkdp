@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ashby fixture</title></head>
+<body>
+<div class="ashby-application-form-container">
+  <label for="_systemfield_name">Name*</label><input id="_systemfield_name" name="_systemfield_name" type="text" required>
+  <label for="_systemfield_email">Email*</label><input id="_systemfield_email" name="_systemfield_email" type="email" required>
+  <label for="_systemfield_resume">Resume*</label><input id="_systemfield_resume" type="file" required>
+  <label for="u1">LinkedIn Profile*</label><input id="u1" name="u1" type="text" required>
+  <label for="u2">What's the most recent thing you've built or shipped?*</label><textarea id="u2" name="u2" required></textarea>
+  <fieldset><legend>What gender do you identify as?</legend>
+    <label><input type="radio" name="g" value="m"> Man</label>
+    <label><input type="radio" name="g" value="w"> Woman</label>
+    <label><input type="radio" name="g" value="x"> I prefer not to answer</label>
+  </fieldset>
+  <button class="ashby-application-form-submit-button"><span>Submit Application</span></button>
+</div>
+<script>
+  window.__submitted = null;
+  document.querySelector('.ashby-application-form-submit-button').addEventListener('click', () => {
+    const data = {};
+    document.querySelectorAll('input,textarea').forEach((el) => {
+      if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; return; }
+      data[el.id] = el.type === 'file' ? (el.files[0] ? el.files[0].name : '') : el.value;
+    });
+    window.__submitted = data;
+    document.body.innerHTML = '<p>Thanks for applying! Your application was successfully submitted.</p>';
+  });
+</script>
+</body></html>

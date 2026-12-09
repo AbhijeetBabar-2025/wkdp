@@ -1,0 +1,26 @@
+{
+  "name": "@workedup/desktop",
+  "productName": "WorkedUp",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "WorkedUp for the Mac: auto-apply in the menu bar",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && electron .",
+    "dist": "node scripts/build.mjs && electron-builder --mac dmg --config electron-builder.yml",
+    "test:launch": "node scripts/build.mjs && vitest run -c vitest.launch.config.mts"
+  },
+  "dependencies": {
+    "pdf-parse": "^2.4.5",
+    "playwright": "^1.63.0"
+  },
+  "devDependencies": {
+    "@workedup/core": "*",
+    "electron": "44.12.2",
+    "electron-builder": "^26.18.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

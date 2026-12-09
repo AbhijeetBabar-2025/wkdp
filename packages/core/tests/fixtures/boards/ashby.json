@@ -1,0 +1,27 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "7458d4e9-da2e-47bd-98cb-adfda43d42b2",
+      "title": "Staff ML Engineer",
+      "location": "Remote - United States",
+      "isRemote": true,
+      "isListed": true,
+      "jobUrl": "https://jobs.ashbyhq.com/linear/7458d4e9-da2e-47bd-98cb-adfda43d42b2",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/7458d4e9-da2e-47bd-98cb-adfda43d42b2/application",
+      "descriptionPlain": "Own ML infrastructure.",
+      "publishedAt": "2026-09-20T14:29:08.532+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000000",
+      "title": "Hidden role",
+      "location": "Remote",
+      "isRemote": true,
+      "isListed": false,
+      "jobUrl": "https://jobs.ashbyhq.com/linear/00000000-0000-4000-8000-000000000000",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/00000000-0000-4000-8000-000000000000/application",
+      "descriptionPlain": "x",
+      "publishedAt": "2026-09-20T14:29:08.532+00:00"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 100 252 392" width="252" height="392" role="img" aria-labelledby="t d">
+  <title id="t">WorkedUp</title>
+  <desc id="d">A raised robot fist in one colour, for dark backgrounds.</desc>
+  <g>
+    <path d="M184 352H328L342 468Q343 478 333 478H179Q169 478 170 468Z" fill="#ffffff"/>
+    <path d="M184 352H328L342 468Q343 478 333 478H179Q169 478 170 468Z" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M214 372V396L232 414V470M298 372V390L282 406V470" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="214" cy="372" r="7" fill="#ffffff" stroke="#0a0a0a" stroke-width="4"/>
+    <circle cx="298" cy="372" r="7" fill="#ffffff" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="234" y="378" width="44" height="30" rx="9" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="6"/>
+    <path d="M246 393H266" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="168" y="314" width="176" height="46" rx="12" fill="#ffffff"/>
+    <rect x="168" y="314" width="176" height="46" rx="12" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+    <circle cx="190" cy="337" r="7" fill="#ffffff" stroke="#0a0a0a" stroke-width="4"/>
+    <circle cx="322" cy="337" r="7" fill="#ffffff" stroke="#0a0a0a" stroke-width="4"/>
+    <path d="M140 236Q138 226 150 224H362Q374 226 372 236L360 312Q358 322 346 322H166Q154 322 152 312Z" fill="#ffffff"/>
+    <path d="M140 236Q138 226 150 224H362Q374 226 372 236L360 312Q358 322 346 322H166Q154 322 152 312Z" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="176" cy="298" r="6" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="4"/>
+    <circle cx="336" cy="298" r="6" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="143" y="150" width="54" height="112" rx="25" fill="#ffffff"/>
+    <rect x="149" y="202" width="42" height="54" rx="14" fill="#ffffff" stroke="#0a0a0a" stroke-width="6"/>
+    <rect x="143" y="150" width="54" height="112" rx="25" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="158" y="167" width="24" height="12" rx="6" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="201" y="134" width="54" height="128" rx="25" fill="#ffffff"/>
+    <rect x="207" y="190" width="42" height="66" rx="14" fill="#ffffff" stroke="#0a0a0a" stroke-width="6"/>
+    <rect x="201" y="134" width="54" height="128" rx="25" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="216" y="151" width="24" height="12" rx="6" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="259" y="140" width="54" height="122" rx="25" fill="#ffffff"/>
+    <rect x="265" y="194" width="42" height="62" rx="14" fill="#ffffff" stroke="#0a0a0a" stroke-width="6"/>
+    <rect x="259" y="140" width="54" height="122" rx="25" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="274" y="157" width="24" height="12" rx="6" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="317" y="162" width="52" height="100" rx="25" fill="#ffffff"/>
+    <rect x="323" y="210" width="40" height="46" rx="14" fill="#ffffff" stroke="#0a0a0a" stroke-width="6"/>
+    <rect x="317" y="162" width="52" height="100" rx="25" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+    <rect x="332" y="179" width="22" height="12" rx="6" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="4"/>
+    <g transform="rotate(-14 222 250)">
+    <rect x="130" y="226" width="172" height="52" rx="26" fill="#ffffff"/>
+    <rect x="130" y="226" width="172" height="52" rx="26" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+    <path d="M232 232V272" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+    <rect x="254" y="236" width="34" height="32" rx="11" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

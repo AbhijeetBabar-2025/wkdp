@@ -1,0 +1,16 @@
+WorkedUp
+Copyright 2026 The WorkedUp Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material included in this repository:
+
+- packages/core/skills/: prompts from ResumeSkills
+  (https://github.com/Paramchoudhary/ResumeSkills), MIT License,
+  Copyright (c) 2026 Resume Skills. Its license is in packages/core/skills/LICENSE.
+
+Acknowledgements (ideas only; no code was copied):
+
+- AIHawk / Jobs_Applier_AI_Agent (https://github.com/feder-cr/Jobs_Applier_AI_Agent, MIT):
+  job discovery from many sources, a resume-built search profile, an explainable
+  title ranker, and site guides for AI form filling.

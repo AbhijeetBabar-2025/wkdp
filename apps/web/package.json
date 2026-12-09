@@ -1,0 +1,30 @@
+{
+  "name": "@workedup/web",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test:e2e:run": "vitest run -c vitest.e2e.config.mts",
+    "seed": "tsx scripts/seed.ts",
+    "live:dry": "tsx scripts/live-dry-run.ts",
+    "demo": "tsx scripts/demo.ts",
+    "demo:fresh": "tsx scripts/demo.ts --fresh"
+  },
+  "dependencies": {
+    "@workedup/core": "*",
+    "next": "16.5.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "26.6.11",
+    "tailwindcss": "^4",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "6ed76ce8-4156-4b60-b120-403538bd66cd",
+    "text": "Forward Deployed Engineer",
+    "categories": { "commitment": "Full-time", "location": "Denver, CO", "team": "Engineering", "allLocations": ["Denver, CO"] },
+    "workplaceType": "hybrid",
+    "hostedUrl": "https://jobs.lever.co/ramp/6ed76ce8-4156-4b60-b120-403538bd66cd",
+    "applyUrl": "https://jobs.lever.co/ramp/6ed76ce8-4156-4b60-b120-403538bd66cd/apply",
+    "descriptionPlain": "Work with customers to deploy AI.",
+    "lists": [{ "text": "Requirements", "content": "<li>3+ years TypeScript</li>" }],
+    "additionalPlain": "Benefits included.",
+    "createdAt": 1790000000000
+  }
+]

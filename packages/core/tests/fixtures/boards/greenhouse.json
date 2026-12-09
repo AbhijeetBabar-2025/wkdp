@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "id": 8172510,
+      "title": "Senior Software Engineer, AI Platform",
+      "company_name": "Acme",
+      "location": { "name": "Remote - US" },
+      "absolute_url": "https://acme.com/jobs?gh_jid=8172510",
+      "content": "&lt;p&gt;Build &lt;strong&gt;LLM&lt;/strong&gt; platform services.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;5+ years Python&lt;/li&gt;&lt;/ul&gt;",
+      "first_published": "2026-09-30T10:00:00-04:00",
+      "updated_at": "2026-10-01T10:00:00-04:00"
+    },
+    {
+      "id": 8172511,
+      "title": "Account Executive",
+      "company_name": "Acme",
+      "location": { "name": "New York, NY" },
+      "absolute_url": "https://acme.com/jobs?gh_jid=8172511",
+      "content": "&lt;p&gt;Sell things.&lt;/p&gt;",
+      "first_published": "2026-08-01T10:00:00-04:00",
+      "updated_at": "2026-08-01T10:00:00-04:00"
+    }
+  ],
+  "meta": { "total": 2 }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "job-hunt",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm -w @workedup/web run dev --",
+    "build": "npm -w @workedup/web run build",
+    "start": "npm -w @workedup/web run start --",
+    "lint": "eslint",
+    "typecheck": "npm -w @workedup/web exec next typegen && tsc --noEmit -p apps/web && tsc --noEmit -p packages/core && tsc --noEmit -p apps/desktop",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e:run": "npm -w @workedup/web run test:e2e:run",
+    "test:e2e": "npm run build && npm run test:e2e:run",
+    "test:all": "npm test && npm run test:e2e",
+    "seed": "npm -w @workedup/web run seed --",
+    "live:dry": "npm -w @workedup/web run live:dry --",
+    "demo": "npm -w @workedup/web run demo",
+    "demo:fresh": "npm -w @workedup/web run demo:fresh",
+    "desktop": "npm -w @workedup/desktop run start",
+    "desktop:dist": "npm -w @workedup/desktop run dist",
+    "test:desktop": "npm -w @workedup/desktop run test:launch"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.0.3",
+    "esbuild": "^0.28.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.0.3"
+  }
+}

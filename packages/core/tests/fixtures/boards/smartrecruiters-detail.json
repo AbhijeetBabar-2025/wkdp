@@ -1,0 +1,82 @@
+{
+ "id": "744000165835486",
+ "name": "Produktionsmitarbeiter Metalltechnik (w/m/div.)",
+ "uuid": "6d0fb578-b71f-4e92-b2be-cab15ab2688a",
+ "jobId": "83e0f252-2e43-4069-a0ca-53a4d8e7269c",
+ "jobAdId": "5036754c-6423-455b-8446-87c70bfbb8fa",
+ "defaultJobAd": true,
+ "refNumber": "REF299912X",
+ "company": {
+  "name": "Bosch Group",
+  "identifier": "BoschGroup"
+ },
+ "location": {
+  "city": "Bischofshofen",
+  "region": "Salzburg",
+  "country": "at",
+  "address": "Haldenweg 7",
+  "postalCode": "5500",
+  "remote": false,
+  "hybrid": false,
+  "latitude": "47.39586850000001",
+  "longitude": "13.2179501",
+  "fullLocation": "Bischofshofen, Salzburg, Austria"
+ },
+ "releasedDate": "2026-12-07T20:31:46.197Z",
+ "creator": {
+  "name": "",
+  "avatarUrl": ""
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165835486-produktionsmitarbeiter-metalltechnik-w-m-div-",
+ "applyUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165835486-produktionsmitarbeiter-metalltechnik-w-m-div-?oga=true",
+ "referralUrl": "https://jobs.smartrecruiters.com/external-referrals/company/BoschGroup/publication/6d0fb578-b71f-4e92-b2be-cab15ab2688a?dcr_ci=BoschGroup",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Unternehmensbeschreibung",
+    "text": "<p>Bei Bosch gestalten wir Zukunft mit hochwertigen Technologien und Dienstleistungen, die Begeisterung wecken und das Leben der Menschen verbessern. Unser Versprechen an unsere Mitarbeitenden steht dabei felsenfest: Wir wachsen gemeinsam, haben Freude an unserer Arbeit und inspirieren uns gegenseit"
+   },
+   "jobDescription": {
+    "title": "Stellenbeschreibung",
+    "text": "<ul><li>Du fertigst selbstständig diverse Bauteile und Kesselkomponenten oder montierst diese an unseren Industriekesseln.</li><li>Du unterstützt deinen Bereich bei der Umsetzung von Projekten zum Thema kontinuierliche Verbesserung und bist&#xa0;für verschiedene Themengebiete offen, je nachdem, wo d"
+   },
+   "qualifications": {
+    "title": "Qualifikationen",
+    "text": "<ul><li><strong>Persönlichkeit:&#xa0;</strong>Du bist teamfähig, flexibel und qualitätsbewusst, hast handwerkliches Geschick und eine eigenständige und gewissenhafte Arbeitsweise.</li><li><strong>Ausbildung:&#xa0;</strong>abgeschlossene technische Berufsausbildung im Metallbereich oder Erfahrung im "
+   },
+   "additionalInformation": {
+    "title": "Zusätzliche Informationen",
+    "text": "<p><strong>Arbeitszeit</strong>:&#xa0;ab 38,5h/Woche <strong>auf Leasingbasis</strong></p><p>Uns ist es wichtig, ein faires Gehalt zu bieten, das deinen Fähigkeiten und Erfahrungen entspricht. Dieses kann deutlich über dem Kollektivvertrag (Metallindustrie) liegen und startet ab <strong>38.574 EUR</"
+   },
+   "videos": {
+    "title": "Videos To Watch",
+    "urls": [
+     "https://www.youtube.com/watch?v=657JD1sqSvE"
+    ]
+   }
+  }
+ },
+ "active": true,
+ "visibility": "PUBLIC",
+ "industry": {
+  "id": "mechanical_engineering",
+  "label": "Mechanical Or Industrial Engineering"
+ },
+ "function": {
+  "id": "production",
+  "label": "Production"
+ },
+ "experienceLevel": {
+  "id": "associate",
+  "label": "Associate"
+ },
+ "typeOfEmployment": {
+  "id": "permanent",
+  "label": "Full-time"
+ },
+ "language": {
+  "code": "de",
+  "label": "German",
+  "labelNative": "Deutsch"
+ }
+}

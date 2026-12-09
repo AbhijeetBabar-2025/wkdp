@@ -1,0 +1,90 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+coverage/
+
+# next.js
+.next/
+.next-demo/
+demo-data/
+/out/
+
+# production
+/build
+
+# desktop app build and packaged output
+apps/desktop/dist/
+apps/desktop/release/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- secrets: never commit ----
+# .env* above covers .env, .env.local, .env.production, …; keep only the template.
+!.env.example
+# Google / OAuth client downloads and service-account keys
+client_secret*.json
+credentials*.json
+*service-account*.json
+token*.json
+*.p12
+*.key
+*.crt
+*.keystore
+.secrets/
+secrets/
+
+# ---- local app data: personal info, OAuth tokens, resumes ----
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db.bak*
+*.sqlite
+*.sqlite3
+
+# auto-apply engine runtime (browser profile, screenshots, downloads)
+/.playwright/
+browser-profile/
+/screenshots/
+/apps/*/screenshots/
+/packages/*/screenshots/
+/playwright-report/
+/test-results/
+
+# editor / OS
+.vscode/
+.idea/
+*.swp
+*.log
+
+# subagent-driven-development scratch
+/.superpowers/
+

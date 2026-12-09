@@ -1,0 +1,129 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify (types, lint, tests, build, UI↔backend e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SESSION_SECRET: ci-only-secret-0123456789abcdef
+      AUTO_APPLY_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:coverage
+      - run: npm run build
+      # e2e global-setup requires the apps/web/.next build from the previous step
+      - run: npm run test:e2e:run
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage
+          path: coverage/lcov.info
+          if-no-files-found: ignore
+
+  core-on-electron:
+    name: core-on-electron (Electron 44 / Node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Electron is the desktop app's pinned devDependency (apps/desktop), installed by npm ci.
+      - name: Core and desktop tests on Electron's Node
+        env:
+          ELECTRON_RUN_AS_NODE: "1"
+        run: |
+          npx electron --version
+          npx electron -e "console.log('node', process.versions.node); require('node:sqlite')"
+          npx electron ./node_modules/vitest/vitest.mjs run --project core --project desktop
+
+  desktop-launch:
+    name: desktop-launch (builds the Mac app and drives it with Playwright)
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:desktop
+
+  security:
+    name: security (secrets, SAST, dependencies)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks-action lists the PR's commits
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: SAST (Semgrep)
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.179.0 \
+            semgrep scan --config p/typescript --config p/nodejs --config p/react --config p/secrets --config p/owasp-top-ten \
+            --severity ERROR --error --metrics off
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Dependency audit (fail on high/critical)
+        run: npm audit --omit=dev --audit-level=high
+
+  sonarqube:
+    name: sonarqube (self-hosted, Mac mini)
+    needs: verify
+    # Self-hosted runner: never run code from pull requests (forks) on it, only pushes to main.
+    if: vars.SONAR_ENABLED == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, macmini]
+    environment: job-hunt-hq
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7
+        with:
+          name: coverage
+          path: coverage
+      - uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      - uses: SonarSource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

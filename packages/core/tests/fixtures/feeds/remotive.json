@@ -1,0 +1,43 @@
+{
+ "00-warning": "Remotive main domain moved to remotive.com ! Please make your API calls on remotive.com/api/remote-jobs instead of remotive.io now ;) Legacy endpoint remotive.io/api/remote-jobs will be terminated in June 2022. Thank you!",
+ "0-legal-notice": "Legal warning - Hey, thanks for using Remotive's API, we appreciate it! Please n",
+ "job-count": 14,
+ "total-job-count": 14,
+ "jobs": [
+  {
+   "id": 2091168,
+   "url": "https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168",
+   "title": "US Remote Patient Care Advocate (Customer Service)",
+   "company_name": "VXI Global Solutions",
+   "company_logo": "https://remotive.com/job/2091168/logo",
+   "category": "Customer Service",
+   "tags": [
+    "healthcare",
+    "insurance"
+   ],
+   "job_type": "full_time",
+   "publication_date": "2026-12-05T15:00:35",
+   "candidate_required_location": "USA",
+   "salary": "$25k - $35k",
+   "description": "<p></p><p></p><p><span>Job Title: Patient Care Advocate</span> </p><p><span></span></p><p><span>Job Location:</span> Remote</p><p><br></p><p></p><p><span>About Us:</span> </p><p>We are a dedicated team focused on improving access to affordable prescription medications for patients. By partnering with insurance companies, healthcare providers, and pharmacies, we work to reduce the financial burden of medications, ensuring that patients can access the treatments they need without excessive costs. </p><p><br><span>Role Overview:</span> </p><p>As a key member of our team, you will help patients navigate our Prescription Payment Plan. This involves working closely with patients, insurance providers, healthcare professionals, and pharmacies to ensure seamless enrollment, eligibility verification, cost-sharing, and prescription fulfillment. </p><p><br><span>What You’ll Do:</span> </p><ul><li><span>Patient Enrollment &amp; Eligibility</span>: Assist patients with enrolling in the program, ensuring all necessary personal and insurance information is provided and verifying eligibility. </li></ul><ul><li><span>Prescription Coverage</span>: Help patients confirm that their prescribed medications are covered under the program, and manage the approval process for eligible medications. </li></ul><ul><li><span>Cost-Sharing &amp; Payment</span>",
+   "company_logo_url": "https://remotive.com/job/2091168/logo"
+  },
+  {
+   "id": 1185979,
+   "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+   "title": "Freelance Writer",
+   "company_name": "IAPWE",
+   "company_logo": "https://remotive.com/job/1185979/logo",
+   "category": "Writing",
+   "tags": [
+    "REST"
+   ],
+   "job_type": "freelance",
+   "publication_date": "2026-12-04T16:53:08",
+   "candidate_required_location": "Worldwide",
+   "salary": "$50-$75 /hour",
+   "description": "<p class=\"p1\">Our organization is seeking content writers to create articles and blog posts on a variety of topics.</p>\n<p class=\"p1\"> </p>\n<p class=\"p1\">The rate of pay is $20 per 100 words (this comes out to approximately $100 per article or $50 per hour).</p>\n<p> </p>\n<p class=\"p1\">Some topics you may be asked to write about include the following (you can always turn down a topic if you do not feel comfortable writing about it, however if you have experience or expertise in a specific area, please let us know):</p>\n<p> </p>\n<ul class=\"ul1\">\n<li class=\"li1\">Health &amp; beauty</li>\n<li class=\"li1\">Fitness</li>\n<li class=\"li1\">Home Decor</li>\n<li class=\"li1\">Fashion</li>\n<li class=\"li1\">Sports</li>\n<li class=\"li1\">Do it yourself</li>\n<li class=\"li1\">Finance</li>\n<li class=\"li1\">Legal</li>\n<li class=\"li1\">Medical</li>\n<li class=\"li1\">Family/Parenting</li>\n<li class=\"li1\">Relationships</li>\n<li class=\"li1\">Real Estate</li>\n<li class=\"li1\">Restaurants</li>\n<li class=\"li1\">Contracting (plumbing, pool building, remodeling, etc.)</li>\n</ul>\n<p> </p>\n<p><span>These are just some of the more general industries and topics that we cover.</span></p>\n<p> </p>\n<p><span>Requirements</span><span>:</span></p>\n<ul>\n<li>We ask that all work be completed using a word processor such as Microsoft Word or Open Office</li>\n<li>A reliable internet connection and the ability to meet deadlines</li>\n<li>",
+   "company_logo_url": "https://remotive.com/job/1185979/logo"
+  }
+ ]
+}
