@@ -1,0 +1,17 @@
+# Changes to the parts that keep WorkedUp safe for the people using it, and for the sites it applies to,
+# need the maintainer's review. Enforced once branch protection requires code owner reviews.
+* @AbhijeetBabar-2025
+
+/packages/core/src/terms.ts                @AbhijeetBabar-2025
+/packages/core/src/untrusted.ts            @AbhijeetBabar-2025
+/packages/core/src/engine/                 @AbhijeetBabar-2025
+/packages/core/src/apply/                  @AbhijeetBabar-2025
+/packages/core/src/match/matcher.ts        @AbhijeetBabar-2025
+/packages/core/src/usage.ts                @AbhijeetBabar-2025
+/packages/core/tests/engine/safe-defaults.test.ts @AbhijeetBabar-2025
+/apps/desktop/src/main/                    @AbhijeetBabar-2025
+/.github/                                  @AbhijeetBabar-2025
+/LICENSE                                   @AbhijeetBabar-2025
+/NOTICE                                    @AbhijeetBabar-2025
+/PRIVACY.md                                @AbhijeetBabar-2025
+/docs/RESPONSIBLE_USE.md                   @AbhijeetBabar-2025

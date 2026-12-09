@@ -4,6 +4,7 @@ import { z } from "zod";
 import { guideHostAllowed, type Guide } from "./guides";
 import { hasVisibleChallenge } from "./dom";
 import { answersForAi } from "./answers";
+import { checkAiText } from "./outputCheck";
 
 // The apply agent: an AI fills an application form step by step through a few browser tools, guided by
 // the site's guide. It never submits: the final control is named in finish_form and the engine clicks it,
@@ -14,7 +15,7 @@ export type AgentRequest = { system: string; tools: Anthropic.Beta.BetaTool[]; m
 export type AgentReply = { stop_reason: string | null; content: Block[] };
 export type AgentModel = (req: AgentRequest) => Promise<AgentReply>;
 
-export type BlockedBy = "captcha" | "login" | "closed" | "broken_page" | "missing_info" | "left_site" | "stuck" | "other";
+export type BlockedBy = "captcha" | "login" | "closed" | "broken_page" | "missing_info" | "left_site" | "stuck" | "held_text" | "other";
 export type AgentFilled = { label: string; value: string; source: "agent" | "ai_text" | "resume" };
 export type AgentResult =
   | { status: "ready"; submitRef: string; summary: string; filled: AgentFilled[]; calls: number }
@@ -235,6 +236,9 @@ export async function runAgent(page: Page, ctx: AgentContext, model: AgentModel)
         const { ref: r, value } = input as z.infer<typeof Inputs.fill>;
         const d = await describe(page, r);
         if (!d) return { result: NO_REF(r), error: true };
+        // Nothing the candidate didn't give goes into the form: a page may have told the AI to add it.
+        const held = checkAiText(value, { candidate: ctx.candidate, answers: ctx.answers });
+        if (held) return { result: "Stopped.", finish: blocked("held_text", `${d.label || `field ${r}`}: ${held}`) };
         await loc(page, r).fill(value, { timeout: 5000 });
         filled.push({ label: d.label || `field ${r}`, value, source: d.tag === "textarea" ? "ai_text" : "agent" });
         return { result: `Filled [${r}].` };
