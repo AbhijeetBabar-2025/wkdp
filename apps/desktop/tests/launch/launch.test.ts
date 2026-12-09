@@ -45,6 +45,11 @@ describe("the desktop app", () => {
     if (process.env.WU_SHOTS) await page.screenshot({ path: path.join(process.env.WU_SHOTS, "agreement.png") });
     await notice.getByRole("button", { name: "I understand and accept" }).click();
     await page.getByRole("heading", { name: "Set up WorkedUp" }).waitFor();
+    // The licenses of every bundled package ship with the app, and Setup links to them, Privacy and Responsible use.
+    const lic = fs.readFileSync(path.join(APP, "dist", "THIRD_PARTY_LICENSES.txt"), "utf8");
+    for (const name of ["googleapis", "react", "zod", "@anthropic-ai/sdk"]) expect(lic).toMatch(new RegExp(`^${name.replace("/", "\\/")} \\d`, "m"));
+    const legal = page.getByRole("region", { name: "Legal" });
+    for (const b of ["Open-source licenses", "Privacy", "Responsible use"]) expect(await legal.getByRole("button", { name: b }).isVisible()).toBe(true);
     expect(await page.getByRole("region", { name: "Choose your AI" }).textContent()).toContain("To do");
     expect(fs.existsSync(path.join(home, "data", "guest", "app.db"))).toBe(true);
   });

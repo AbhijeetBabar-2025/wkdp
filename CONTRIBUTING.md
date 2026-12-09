@@ -33,6 +33,7 @@ npm run test:e2e        # anything a user can see in the web app
 npm run test:desktop    # anything in apps/desktop (needs a Mac)
 ```
 
+- Sign off every commit: `git commit -s` (see below).
 - Write a test for new behaviour, and a failing test first for a bug fix.
 - Keep pull requests small and focused; explain why, not only what.
 - Don't weaken a test or a check to make it pass.
@@ -50,5 +51,15 @@ npm run test:desktop    # anything in apps/desktop (needs a Mac)
 ## Reporting bugs and ideas
 
 Use the issue templates. For a security problem, don't open an issue: see [SECURITY.md](SECURITY.md).
+
+## Sign off your commits (DCO)
+
+Every commit must be signed off, certifying the [Developer Certificate of Origin](https://developercertificate.org): that you wrote it, or otherwise have the right to submit it under the project's license. Use `git commit -s`, which adds a line like:
+
+```
+Signed-off-by: Your Name <you@example.com>
+```
+
+It must match the commit's author. A CI check (`dco`) fails pull requests with commits that aren't signed off; to fix them, run `git rebase --signoff main` and push again with `--force-with-lease`.
 
 By contributing, you agree that your contribution is licensed under the Apache License 2.0, like the rest of the project. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).

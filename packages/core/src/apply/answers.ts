@@ -5,6 +5,13 @@ export type BankField = { key: string; label: string; options?: string[]; defaul
 const YES_NO = ["Yes", "No"];
 const DECLINE = "Decline to self-identify";
 
+/** Answers safe to show an AI: everything except the voluntary self-identification fields (group "eeo").
+ * Those are filled locally from the bank, never sent to the AI provider (data minimisation). */
+export function answersForAi(answers: Record<string, string>): Record<string, string> {
+  const selfId = new Set(BANK_FIELDS.filter((f) => f.group === "eeo").map((f) => f.key));
+  return Object.fromEntries(Object.entries(answers).filter(([k, v]) => v && !selfId.has(k)));
+}
+
 export const BANK_FIELDS: BankField[] = [
   { key: "first_name", label: "First name", essential: true, group: "contact" },
   { key: "last_name", label: "Last name", essential: true, group: "contact" },

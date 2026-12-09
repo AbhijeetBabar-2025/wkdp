@@ -62,6 +62,8 @@ function start() {
     account: () => account,
     pickResumeFile: pickResume,
     openExternal: (url) => shell.openExternal(url),
+    // Packaged: Resources/THIRD_PARTY_LICENSES.txt (electron-builder.yml); from the repo: beside main.cjs in dist/.
+    openLicenses: () => shell.openPath(app.isPackaged ? path.join(process.resourcesPath, "THIRD_PARTY_LICENSES.txt") : path.join(__dirname, "THIRD_PARTY_LICENSES.txt")),
   });
 
   ipcMain.handle("workedup:call", async (event: IpcMainInvokeEvent, name: unknown, arg: unknown) => {

@@ -22,6 +22,7 @@ configureCore({
 });
 const picked = vi.fn<() => Promise<{ filename: string; buf: Buffer } | null>>();
 const opened = vi.fn();
+const licenses = vi.fn(async () => "");
 let account: ReturnType<typeof localAccount>;
 let api: ReturnType<typeof createApi>;
 const call = (name: string, arg?: unknown) => callApi(api, account, name, arg);
@@ -30,7 +31,7 @@ const add = (t: string) => withAccount(account, () =>
 
 beforeAll(() => {
   account = localAccount();
-  api = createApi({ store, account: () => account, pickResumeFile: picked, openExternal: opened });
+  api = createApi({ store, account: () => account, pickResumeFile: picked, openExternal: opened, openLicenses: licenses });
 });
 
 describe("the desktop's local account", () => {
@@ -195,5 +196,13 @@ describe("the usage agreement and history", () => {
   it("the site limit is a preference the window can set", async () => {
     expect(await call("savePrefs", { site_hourly_cap: "3" })).toMatchObject({ ok: true });
     expect((await call("prefs") as { data: { values: Record<string, string> } }).data.values.site_hourly_cap).toBe("3");
+  });
+});
+
+describe("open-source licenses", () => {
+  it("opens the bundled license list, and reports when the system can't", async () => {
+    expect(await call("openLicenses")).toEqual({ ok: true, data: null });
+    licenses.mockResolvedValueOnce("No application knows how to open this file");
+    expect(await call("openLicenses")).toMatchObject({ ok: false, message: expect.stringMatching(/No application/) });
   });
 });
