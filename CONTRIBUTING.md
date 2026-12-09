@@ -60,6 +60,6 @@ Every commit must be signed off, certifying the [Developer Certificate of Origin
 Signed-off-by: Your Name <you@example.com>
 ```
 
-It must match the commit's author. A CI check (`dco`) fails pull requests with commits that aren't signed off; to fix them, run `git rebase --signoff main` and push again with `--force-with-lease`.
+It must match the commit's author. Commits by bots such as Dependabot are exempt. A CI check (`dco`) fails pull requests with commits that aren't signed off; to fix them, run `git rebase --signoff main` and push again with `--force-with-lease`.
 
 By contributing, you agree that your contribution is licensed under the Apache License 2.0, like the rest of the project. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
