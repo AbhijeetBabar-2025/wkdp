@@ -10,7 +10,7 @@ import { execSync } from "node:child_process";
 await vi.hoisted(async () => {
   const [fs, os, path] = await Promise.all([import("node:fs"), import("node:os"), import("node:path")]);
   process.env.JOB_HUNT_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "jobhunt-sec-"));
-  process.env.SESSION_SECRET = "test-secret-0123456789abcdef";
+  process.env.SESSION_SECRET = "x".repeat(32); // obviously fake, so secret scanners don't flag it
 });
 
 import data from "./fixtures/dummy-data.json";
