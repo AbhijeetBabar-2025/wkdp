@@ -52,9 +52,9 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
     "googleapis": "^183.0.0",
-    "mammoth": "^1.13.0",
+    "mammoth": "^1.13.1",
     "pdf-parse": "^2.4.5",
-    "playwright": "^1.63.0",
+    "playwright": "^1.65.2",
     "zod": "^4.6.7"
   }
 }

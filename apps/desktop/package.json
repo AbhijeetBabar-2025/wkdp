@@ -14,13 +14,13 @@
   },
   "dependencies": {
     "pdf-parse": "^2.4.5",
-    "playwright": "^1.63.0"
+    "playwright": "^1.65.2"
   },
   "devDependencies": {
     "@workedup/core": "*",
     "electron": "44.12.2",
     "electron-builder": "^26.18.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }
