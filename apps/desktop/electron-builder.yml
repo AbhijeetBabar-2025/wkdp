@@ -9,6 +9,9 @@ files:
   - package.json
 # The core's skills and site guides, read at run time (paths.ts points at Resources/skills; guides sit beside it).
 extraResources:
+  # The licenses of every bundled package (scripts/licenses.mjs), shown by Setup → Open-source licenses.
+  - from: dist/THIRD_PARTY_LICENSES.txt
+    to: THIRD_PARTY_LICENSES.txt
   - from: ../../packages/core/skills
     to: skills
   - from: ../../packages/core/apply-guides

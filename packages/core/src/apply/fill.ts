@@ -6,6 +6,7 @@ import { json, write } from "../llm";
 import { loadSkill } from "../skills";
 import { OUTPUT_RULES } from "../tools";
 import { HONESTY_RULES } from "../match/matcher";
+import { answersForAi } from "./answers";
 import { chooseOption, classifyField } from "./classifyField";
 import { isUsOrUnknownLocation } from "./location";
 import type { FillPlan, FillValue, FormField, FormSchema } from "./types";
@@ -54,8 +55,7 @@ const MapSchema = z.object({ answers: z.array(z.object({ key: z.string(), bank_k
 /** One AI call maps the remaining questions to bank entries; answers must come from the bank. */
 async function mapQuestions(fields: FormField[], answers: Record<string, string>) {
   if (!fields.length) return new Map<string, { bankKey: string; option: string; confidence: number }>();
-  const bank = Object.entries(answers)
-    .filter(([, v]) => v)
+  const bank = Object.entries(answersForAi(answers))
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
   const questions = fields.map((f) => ({ key: f.key, question: f.label, options: f.options }));

@@ -216,6 +216,10 @@ describe("planFill", () => {
     expect(plan.unknown).toEqual([]);
     const [system] = llm.write.mock.calls[0];
     expect(system).toMatch(/^RULES \(highest priority\)/);
+    // The AI maps questions from the bank, but never sees voluntary self-identification answers.
+    const [, , bankPrompt] = llm.json.mock.calls.at(-1)!;
+    expect(bankPrompt).toContain("willing_to_relocate: Yes");
+    expect(bankPrompt).not.toMatch(/gender|race_ethnicity|veteran_status|disability_status/);
   });
 
   it("required legal agreements, AI policy, missing consent and low-confidence mappings → unknown (Review Focus #4)", async () => {

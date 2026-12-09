@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { useAction, useRead } from "./bridge";
+import { call, useAction, useRead } from "./bridge";
+
+const REPO = "https://github.com/AbhijeetBabar-2025/wkdp";
 import type { Gmail as GmailT, Setup as SetupT, Status as StatusT } from "./types";
 import { Loading, PageHead, Status } from "./ui";
 
@@ -137,6 +139,13 @@ export function Setup({ status, go }: { status: StatusT | null; go: (screen: "an
         </Step>
 
         <GmailStep />
+
+        <section className="card small row" aria-label="Legal">
+          <span className="muted">WorkedUp is open source (Apache License 2.0).</span>
+          <button type="button" className="btn btn-sm" onClick={() => call("openLicenses")}>Open-source licenses</button>
+          <button type="button" className="btn btn-sm" onClick={() => call("openLink", { url: `${REPO}/blob/main/PRIVACY.md` })}>Privacy</button>
+          <button type="button" className="btn btn-sm" onClick={() => call("openLink", { url: `${REPO}/blob/main/docs/RESPONSIBLE_USE.md` })}>Responsible use</button>
+        </section>
 
         <section className="card soft-gold small">
           The engine fills forms in its own Chromium. If it has never run on this Mac, install that browser once in Terminal with <code className="mono">npx playwright install chromium</code>; until then, runs end in Needs you saying the browser is missing.
