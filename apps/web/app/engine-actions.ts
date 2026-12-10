@@ -2,12 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { scoped } from "@/lib/session";
-import { addFavorite, removeFavorite, setFavoriteEnabled } from "@workedup/core/discovery/favorites";
-import { FEED_NAMES } from "@workedup/core/discovery/feeds";
-import { applySearchProfile, buildSearchProfile } from "@workedup/core/match/searchProfile";
-import { setPref } from "@workedup/core/engine/prefs";
-import { checkNow, dismissCheckManually, markAppliedManually, queuePosting, saveAiCap, saveAnswers, savePrefs, skipPosting, validId } from "@workedup/core/engine/actions";
-import { acceptTerms, TERMS_VERSION } from "@workedup/core/terms";
+import { addFavorite, removeFavorite, setFavoriteEnabled } from "@offerward/core/discovery/favorites";
+import { FEED_NAMES } from "@offerward/core/discovery/feeds";
+import { applySearchProfile, buildSearchProfile } from "@offerward/core/match/searchProfile";
+import { setPref } from "@offerward/core/engine/prefs";
+import { checkNow, dismissCheckManually, markAppliedManually, queuePosting, saveAiCap, saveAnswers, savePrefs, skipPosting, validId } from "@offerward/core/engine/actions";
+import { acceptTerms, TERMS_VERSION } from "@offerward/core/terms";
 import type { ActionResult } from "./actions";
 
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));

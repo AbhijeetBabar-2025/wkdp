@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { scoped } from "@/lib/session";
-import { listDrafts } from "@workedup/core/drafts";
+import { listDrafts } from "@offerward/core/drafts";
 import { Nav } from "@/components/Nav";
 import { DraftEditor } from "@/components/DraftEditor";
 

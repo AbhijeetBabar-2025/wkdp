@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { claimLegacy, declineLegacy, legacyClaimAllowed, LegacyClaimError } from "@workedup/core/legacy";
+import { claimLegacy, declineLegacy, legacyClaimAllowed, LegacyClaimError } from "@offerward/core/legacy";
 import { scoped } from "@/lib/session";
 
 export async function claimLegacyAction() {

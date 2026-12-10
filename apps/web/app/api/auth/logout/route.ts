@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { signOut } from "@workedup/core/lifecycle";
+import { signOut } from "@offerward/core/lifecycle";
 import { SESSION_COOKIE } from "@/lib/session";
 
 export async function POST(req: Request) {

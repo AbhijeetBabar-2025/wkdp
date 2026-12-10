@@ -7,13 +7,13 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("@/lib/session", () => ({ scoped: vi.fn(async (fn: (c: { account: typeof h.account }) => unknown) => fn({ account: h.account })) }));
-vi.mock("@workedup/core/legacy", async (orig) => ({
-  ...(await orig<typeof import("@workedup/core/legacy")>()),
+vi.mock("@offerward/core/legacy", async (orig) => ({
+  ...(await orig<typeof import("@offerward/core/legacy")>()),
   claimLegacy: vi.fn(),
   declineLegacy: vi.fn(),
 }));
 
-import { claimLegacy, declineLegacy, LegacyClaimError } from "@workedup/core/legacy";
+import { claimLegacy, declineLegacy, LegacyClaimError } from "@offerward/core/legacy";
 import { claimLegacyAction, declineLegacyAction } from "../app/claim-actions";
 
 beforeEach(() => {

@@ -1,5 +1,5 @@
 name: Idea or feature
-description: Suggest something WorkedUp should do
+description: Suggest something Offerward should do
 labels: [enhancement]
 body:
   - type: textarea

@@ -1,17 +1,17 @@
-# WorkedUp (Job Hunt HQ) — agent guide
+# Offerward (Job Hunt HQ) — agent guide
 
-WorkedUp is a local job-hunt tracker: it watches Gmail for application emails, keeps a board of applications, drafts recruiter replies (sent **only when the user clicks Send**), and can auto-apply to ATS postings (Greenhouse, Lever, Ashby) with a dry-run window. It runs on the user's machine; several people can share one install, each with their own data.
+Offerward is a local job-hunt tracker: it watches Gmail for application emails, keeps a board of applications, drafts recruiter replies (sent **only when the user clicks Send**), and can auto-apply to ATS postings (Greenhouse, Lever, Ashby) with a dry-run window. It runs on the user's machine; several people can share one install, each with their own data.
 
 ## Layout
-- `packages/core` — `@workedup/core`: all app logic (TypeScript source, no build step). Keep Next/React imports out of it.
-- `apps/web` — `@workedup/web`: the Next.js 16 app (read the Next.js block at the end of this file before touching Next APIs).
-- `apps/desktop` — `@workedup/desktop`: the Electron Mac app (Project 2, `docs/superpowers/specs/2026-12-08-desktop-app-design.md`). One local account, no sign-in; data in `~/Library/Application Support/WorkedUp/` (or `WORKEDUP_DESKTOP_HOME`). The window reaches the core only through the named calls in `src/shared/names.ts` → `src/main/api.ts`. Posting actions with safety checks live in the core (`engine/actions.ts`) so web and desktop share them. Gmail connects through a one-time `127.0.0.1` listener with PKCE (`src/main/gmailConnect.ts`), using the owner's Google "Desktop app" client.
+- `packages/core` — `@offerward/core`: all app logic (TypeScript source, no build step). Keep Next/React imports out of it.
+- `apps/web` — `@offerward/web`: the Next.js 16 app (read the Next.js block at the end of this file before touching Next APIs).
+- `apps/desktop` — `@offerward/desktop`: the Electron Mac app (Project 2, `docs/superpowers/specs/2026-12-08-desktop-app-design.md`). One local account, no sign-in; data in `~/Library/Application Support/Offerward/` (or `OFFERWARD_DESKTOP_HOME`). The window reaches the core only through the named calls in `src/shared/names.ts` → `src/main/api.ts`. Posting actions with safety checks live in the core (`engine/actions.ts`) so web and desktop share them. Gmail connects through a one-time `127.0.0.1` listener with PKCE (`src/main/gmailConnect.ts`), using the owner's Google "Desktop app" client.
 - `docs/superpowers/specs` (designs) and `docs/superpowers/plans` (implementation plans). Work goes spec → plan → TDD tasks → review. Multi-account design: `docs/superpowers/specs/2026-10-07-multi-account-design.md`.
 
 ## Commands (repo root)
 `npm run dev` · `npm run demo` (sandbox on :3100 with dummy data; `npm run demo:fresh` re-seeds) · `npm test` · `npm run test:coverage` · `npm run test:e2e` (builds, then boots the app on :3123) · `npm run typecheck` · `npm run lint` · `npm run build` · `npm run desktop` (build and open the Mac app) · `npm run desktop:dist` (unsigned .dmg) · `npm run test:desktop` (launches the built app; Mac only)
 
-Scripts (run from the root): `npm run seed -- [--force] [--email you@x.com]`, `npm run live:dry -- <job url> [--email you@x.com] [--resume <file>] [--app-browser]`, `npm -w @workedup/web exec tsx scripts/compare-real.ts [app.db | --claimed you@x.com [legacy app.db]]`.
+Scripts (run from the root): `npm run seed -- [--force] [--email you@x.com]`, `npm run live:dry -- <job url> [--email you@x.com] [--resume <file>] [--app-browser]`, `npm -w @offerward/web exec tsx scripts/compare-real.ts [app.db | --claimed you@x.com [legacy app.db]]`.
 
 ## Data rules
 - Real data lives in `data/`: `accounts.db` (accounts and sessions) plus `users/<id>/app.db` per person (and `guest/` for the demo guest). Secrets live in `.env`. Never read, write or commit either.

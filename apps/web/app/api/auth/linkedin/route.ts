@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { linkedinAuthUrl, linkedinConfigured } from "@workedup/core/linkedin";
+import { linkedinAuthUrl, linkedinConfigured } from "@offerward/core/linkedin";
 import { newOAuthState } from "@/lib/session";
 
 export async function GET(req: Request) {

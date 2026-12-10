@@ -1,5 +1,5 @@
 import { scoped } from "@/lib/session";
-import { getPref, NUMERIC_BOUNDS } from "@workedup/core/engine/prefs";
+import { getPref, NUMERIC_BOUNDS } from "@offerward/core/engine/prefs";
 import { savePrefsAction } from "@/app/engine-actions";
 
 export async function PrefsForm() {

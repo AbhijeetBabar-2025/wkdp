@@ -39,8 +39,8 @@ const defaultDeps: BackgroundDeps = {
 };
 
 type State = { account: Account; handle: BackgroundHandle & { running: boolean }; stopping: boolean; stopped: Promise<void>; signalStop: () => void; timers: Set<unknown>; inflight: Set<Promise<unknown>>; deps: BackgroundDeps };
-const g = globalThis as unknown as { __workedupBackgrounds?: Map<number, State> };
-const states = () => (g.__workedupBackgrounds ??= new Map<number, State>());
+const g = globalThis as unknown as { __offerwardBackgrounds?: Map<number, State> };
+const states = () => (g.__offerwardBackgrounds ??= new Map<number, State>());
 
 /** Start one account's inbox sync and engine. Every tick re-enters that account's scope, even from a timer callback. */
 export function startAccountBackground(account: Account, opts: { inboxSync: boolean; engine: boolean }, deps: Partial<BackgroundDeps> = {}): BackgroundHandle {

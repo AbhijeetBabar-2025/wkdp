@@ -40,7 +40,7 @@ function App() {
   return (
     <div className="shell">
       <nav className="side" aria-label="Screens">
-        <div className="brand">💼 WorkedUp</div>
+        <div className="brand">💼 Offerward</div>
         {NAV.map(([id, label]) => (
           <button key={id} className="nav-item" aria-current={current === id ? "page" : undefined} onClick={() => setScreen(id)}>
             <span>{label}</span>

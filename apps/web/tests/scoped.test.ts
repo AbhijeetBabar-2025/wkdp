@@ -16,16 +16,16 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${to}`);
   },
 }));
-vi.mock("@workedup/core/lifecycle", () => ({
+vi.mock("@offerward/core/lifecycle", () => ({
   signOut: vi.fn(async () => {
     throw new Error("boom token-secret-abc");
   }),
 }));
 
-import { configureCore } from "@workedup/core/config";
-import { createSession, findOrCreateAccount } from "@workedup/core/accounts";
-import { withAccount } from "@workedup/core/account";
-import { get } from "@workedup/core/db";
+import { configureCore } from "@offerward/core/config";
+import { createSession, findOrCreateAccount } from "@offerward/core/accounts";
+import { withAccount } from "@offerward/core/account";
+import { get } from "@offerward/core/db";
 import { ensureProfile } from "../lib/profile";
 import { scoped, scopedApi, sessionAccount } from "../lib/session";
 import { POST as logout } from "../app/api/auth/logout/route";

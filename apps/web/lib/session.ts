@@ -2,10 +2,10 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import crypto from "node:crypto";
-import { withAccount } from "@workedup/core/account";
-import { accountForSession, createSession, type AccountRow } from "@workedup/core/accounts";
-import { get } from "@workedup/core/db";
-import type { User } from "@workedup/core/profile";
+import { withAccount } from "@offerward/core/account";
+import { accountForSession, createSession, type AccountRow } from "@offerward/core/accounts";
+import { get } from "@offerward/core/db";
+import type { User } from "@offerward/core/profile";
 import { ensureProfile } from "./profile";
 
 export type { User };

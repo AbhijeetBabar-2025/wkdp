@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { Application } from "@workedup/core/applications";
-import { displayStatus, STATUS_LABEL } from "@workedup/core/status";
+import type { Application } from "@offerward/core/applications";
+import { displayStatus, STATUS_LABEL } from "@offerward/core/status";
 
 function ago(iso: string): string {
   const d = new Date(iso.includes("T") ? iso : iso.replace(" ", "T") + "Z");

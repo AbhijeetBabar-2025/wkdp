@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // pdfjs (inside pdf-parse) loads a worker file at runtime; keep it out of the bundle.
   // The workspace core ships TypeScript source; compile it with the app.
-  transpilePackages: ["@workedup/core"],
+  transpilePackages: ["@offerward/core"],
   turbopack: { root: ROOT },
   serverExternalPackages: ["pdf-parse", "playwright", "playwright-core"],
   experimental: {

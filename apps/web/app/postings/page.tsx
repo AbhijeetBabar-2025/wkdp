@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { scoped } from "@/lib/session";
-import { countPostings, listPostings, type PostingState } from "@workedup/core/discovery/postings";
-import { safeJson } from "@workedup/core/json";
-import { safeUrl } from "@workedup/core/safe";
-import { canAutoApply } from "@workedup/core/ats/detect";
+import { countPostings, listPostings, type PostingState } from "@offerward/core/discovery/postings";
+import { safeJson } from "@offerward/core/json";
+import { safeUrl } from "@offerward/core/safe";
+import { canAutoApply } from "@offerward/core/ats/detect";
 import { Nav } from "@/components/Nav";
 import { dismissCheckManuallyAction, queuePostingAction, skipPostingAction } from "@/app/engine-actions";
 

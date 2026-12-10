@@ -1,4 +1,4 @@
-# WorkedUp
+# Offerward
 
 **An open-source job-hunt assistant that runs on your own computer.** It finds jobs that fit your resume, fills company application forms for you (a 7-day dry run first, so you can check its work), keeps a board of every application up to date from your Gmail, and drafts recruiter replies that are sent only when you click Send.
 
@@ -7,7 +7,7 @@
 - **Careful by default.** Nothing is submitted until you accept a short usage notice. Then: a 7-day dry run, at most 15 applications a day, 2 per company per 30 days and 4 per job site per hour, one at a time with a pause between, a History of every run, and **Needs you** for anything uncertain (CAPTCHAs, legal questions, missing answers).
 - **Two ways to run it:** the Mac app (menu bar, no sign-in) or the web app (`npm run dev`; several people can share one install, each with a private account).
 
-> **Use it responsibly.** You are responsible for every application sent in your name. Some job sites' terms forbid automated applications: check the terms of the sites you use. WorkedUp is provided as is, without warranty (Apache License 2.0). Read [Responsible use](docs/RESPONSIBLE_USE.md) and [Privacy](PRIVACY.md) before you start.
+> **Use it responsibly.** You are responsible for every application sent in your name. Some job sites' terms forbid automated applications: check the terms of the sites you use. Offerward is provided as is, without warranty (Apache License 2.0). Read [Responsible use](docs/RESPONSIBLE_USE.md) and [Privacy](PRIVACY.md) before you start.
 
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Built with ideas from [AIHawk](https://github.com/feder-cr/Jobs_Applier_AI_Agent) and the [ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) prompts (see [NOTICE](NOTICE)); part of the Krantikari mission of making complex systems simple for everyone.
 
@@ -29,7 +29,7 @@ Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Built with id
 
 ## Repository layout
 
-- `packages/core` holds the app logic (`@workedup/core`).
+- `packages/core` holds the app logic (`@offerward/core`).
 - `apps/web` holds the Next.js app.
 - `apps/desktop` holds the Mac app (Electron); see [The Mac app](#the-mac-app-desktop).
 - All `npm run …` commands still run from the repo root.
@@ -38,7 +38,7 @@ Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Built with id
 ## Run
 
 ```bash
-git clone https://github.com/AbhijeetBabar-2025/wkdp.git workedup && cd workedup
+git clone https://github.com/AbhijeetBabar-2025/wkdp.git offerward && cd offerward
 cp .env.example .env    # fill in the keys below
 npm install
 npm run dev             # http://localhost:3000
@@ -49,11 +49,11 @@ To use it like an installed Mac app (it starts at login and lives in the Dock), 
 
 ## The Mac app (desktop)
 
-A Mac app that keeps auto-apply running from the menu bar. It runs the same core as the web app, with its own data in `~/Library/Application Support/WorkedUp/`; it never reads the web app's `data/`. Download the `.dmg` from the GitHub Releases page, or build it yourself. It is unsigned (see below) and built for Apple Silicon Macs.
+A Mac app that keeps auto-apply running from the menu bar. It runs the same core as the web app, with its own data in `~/Library/Application Support/Offerward/`; it never reads the web app's `data/`. Download the `.dmg` from the GitHub Releases page, or build it yourself. It is unsigned (see below) and built for Apple Silicon Macs.
 
 ```bash
 npm run desktop          # build and open it from the repo
-npm run desktop:dist     # build apps/desktop/release/WorkedUp-<version>-arm64.dmg
+npm run desktop:dist     # build apps/desktop/release/Offerward-<version>-arm64.dmg
 npx playwright install chromium   # once per Mac: the browser the engine fills forms in
 ```
 
@@ -62,7 +62,7 @@ npx playwright install chromium   # once per Mac: the browser the engine fills f
 - **Screens:** Needs you, Postings, History (every run, dry run or live), Favorites, Answers, Preferences (including job sources and the monthly AI limit) and Setup. The board and drafts come later.
 - **Gmail (optional, Setup step 4):** create an OAuth client ID of type **Desktop app** in Google Cloud Console (Gmail API enabled, your address added as a test user), and paste its ID and secret into Setup; they go in the Keychain. **Connect Gmail** opens Google in your browser and finishes on a one-time `127.0.0.1` address with PKCE, so no redirect URI needs registering. The inbox then syncs in the background, as in the web app; replies are still sent only when you click Send.
 - **Closing the window** keeps the engine running; the menu-bar icon shows how many jobs need you and has Pause, Check jobs now and Quit. Quit waits for a running application to finish. macOS notifications say when a job was applied, filled in a dry run, or needs you.
-- **The unsigned app:** macOS blocks it the first time. Right-click WorkedUp in Applications → Open, then Open again.
+- **The unsigned app:** macOS blocks it the first time. Right-click Offerward in Applications → Open, then Open again.
 - **Safety:** the window has no Node or file access; it can only make the named calls in `apps/desktop/src/shared/names.ts`, checked again in the main process. Queue, skip and mark-applied use the same core checks as the web app (`packages/core/src/engine/actions.ts`).
 - **Logo:** the robot fist in `apps/desktop/assets/brand/` (app icon, mark, one-colour versions, horizontal lockup). All are drawn by `apps/desktop/scripts/make-logo.py`: change the colours there and rerun it.
 - **Tests:** `npm test` includes the desktop's unit tests; `npm run test:desktop` builds the app and drives it with Playwright (needs a display, so it runs on a Mac).
@@ -177,7 +177,7 @@ Key files:
 
 ## Privacy
 
-WorkedUp has no telemetry, analytics or crash reporting. Nothing about you or your use reaches the project. What it stores, what it sends and to whom, and how to delete it: [PRIVACY.md](PRIVACY.md). To report a bug, open a GitHub issue (remove personal details from logs and screenshots first). To report a security problem, see [SECURITY.md](SECURITY.md).
+Offerward has no telemetry, analytics or crash reporting. Nothing about you or your use reaches the project. What it stores, what it sends and to whom, and how to delete it: [PRIVACY.md](PRIVACY.md). To report a bug, open a GitHub issue (remove personal details from logs and screenshots first). To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## License
 

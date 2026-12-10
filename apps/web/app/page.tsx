@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { scoped } from "@/lib/session";
-import { listApplications, type Application } from "@workedup/core/applications";
-import { displayStatus, STATUSES, STATUS_LABEL } from "@workedup/core/status";
-import { getSetting } from "@workedup/core/db";
-import { gmailAccount } from "@workedup/core/gmail";
-import { reviewQueue } from "@workedup/core/sync";
+import { listApplications, type Application } from "@offerward/core/applications";
+import { displayStatus, STATUSES, STATUS_LABEL } from "@offerward/core/status";
+import { getSetting } from "@offerward/core/db";
+import { gmailAccount } from "@offerward/core/gmail";
+import { reviewQueue } from "@offerward/core/sync";
 import { Nav } from "@/components/Nav";
 import { AppCard } from "@/components/AppCard";
 import { EnginePanel } from "@/components/EnginePanel";

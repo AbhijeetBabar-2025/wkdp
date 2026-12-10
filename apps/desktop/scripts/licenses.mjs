@@ -39,19 +39,19 @@ export function writeThirdPartyLicenses({ repoRoot, metafiles, shippedBeside, ou
     const d = path.join(repoRoot, "node_modules", name);
     if (fs.existsSync(path.join(d, "package.json"))) dirs.add(d);
   }
-  const pkgs = [...dirs].map(describe).filter((p) => !p.name?.startsWith("@workedup/")).sort((a, b) => a.name.localeCompare(b.name));
+  const pkgs = [...dirs].map(describe).filter((p) => !p.name?.startsWith("@offerward/")).sort((a, b) => a.name.localeCompare(b.name));
   const unique = [...new Map(pkgs.map((p) => [`${p.name}@${p.version}`, p])).values()];
   const missing = unique.filter((p) => p.texts.length === 0).map((p) => `${p.name}@${p.version} (${p.license})`);
   const out = [
-    "WorkedUp includes the following third-party software. Each is used under its own license, reproduced below.",
-    "WorkedUp itself is licensed under the Apache License 2.0 (see LICENSE and NOTICE in the source repository).",
+    "Offerward includes the following third-party software. Each is used under its own license, reproduced below.",
+    "Offerward itself is licensed under the Apache License 2.0 (see LICENSE and NOTICE in the source repository).",
     "The Electron and Chromium licenses are in LICENSE.electron.txt and LICENSES.chromium.html beside this file.",
     "",
     ...unique.flatMap((p) => [
       "=".repeat(78),
       `${p.name} ${p.version}`,
       `License: ${p.license}`,
-      ...(/\bOR\b/.test(p.license) && /\bMIT\b/.test(p.license) ? ["WorkedUp uses this package under the MIT option."] : []),
+      ...(/\bOR\b/.test(p.license) && /\bMIT\b/.test(p.license) ? ["Offerward uses this package under the MIT option."] : []),
       "=".repeat(78),
       ...(p.texts.length ? p.texts : [`(This package ships no license file. Its package.json declares: ${p.license}.)`]),
       ...p.notices.flatMap((n) => ["", "--- NOTICE ---", n]),

@@ -1,7 +1,7 @@
-import { withAccount } from "@workedup/core/account";
-import { findOrCreateAccount, type Provider } from "@workedup/core/accounts";
-import { legacyClaimAllowed, legacyPending } from "@workedup/core/legacy";
-import { startAccount } from "@workedup/core/lifecycle";
+import { withAccount } from "@offerward/core/account";
+import { findOrCreateAccount, type Provider } from "@offerward/core/accounts";
+import { legacyClaimAllowed, legacyPending } from "@offerward/core/legacy";
+import { startAccount } from "@offerward/core/lifecycle";
 import { ensureProfile, localSignInEnabled } from "./profile";
 import { setSessionCookie } from "./session";
 

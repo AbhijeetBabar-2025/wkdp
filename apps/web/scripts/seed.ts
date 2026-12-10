@@ -21,11 +21,11 @@ if (!email) {
   process.env.JOB_HUNT_SINGLE_ACCOUNT = "1"; // before the first core import
 }
 
-const { withAccount, accountDir, SINGLE_ACCOUNT } = await import("@workedup/core/account");
-type Account = import("@workedup/core/account").Account;
+const { withAccount, accountDir, SINGLE_ACCOUNT } = await import("@offerward/core/account");
+type Account = import("@offerward/core/account").Account;
 let account: Account = SINGLE_ACCOUNT;
 if (email) {
-  const { findAccountByEmail } = await import("@workedup/core/accounts");
+  const { findAccountByEmail } = await import("@offerward/core/accounts");
   const found = findAccountByEmail(email);
   if (!found) throw new Error(`No account for ${email}`);
   account = found;
@@ -42,11 +42,11 @@ await withAccount(account, async () => {
     removeDbFiles(dir); // only app.db files: never the folder, so accounts.db, users/* and backups survive
   }
 
-  const { seed, replayEmails } = await import("@workedup/core/testing/seed");
+  const { seed, replayEmails } = await import("@offerward/core/testing/seed");
   await seed();
   // Replay the dummy inbox through the real board logic (skip the security-test payload).
   await replayEmails((e) => e.id !== "m-prompt-injection");
-  const { all } = await import("@workedup/core/db");
+  const { all } = await import("@offerward/core/db");
   const rows = all<{ company: string; status: string }>("SELECT company, status FROM applications ORDER BY id");
   console.log(`Seeded dummy profile, 2 resumes and ${rows.length} applications into ${path.join(dir, "app.db")}:`);
   for (const r of rows) console.log(`  ${r.status.padEnd(12)} ${r.company}`);

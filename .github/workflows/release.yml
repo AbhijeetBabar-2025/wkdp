@@ -38,12 +38,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd apps/desktop/release
-          shasum -a 256 WorkedUp-*-arm64.dmg > SHA256SUMS.txt
+          shasum -a 256 Offerward-*-arm64.dmg > SHA256SUMS.txt
           # A release made on GitHub's page already exists for this tag: add the files to it. Otherwise create it.
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" WorkedUp-*-arm64.dmg SHA256SUMS.txt --clobber
+            gh release upload "$GITHUB_REF_NAME" Offerward-*-arm64.dmg SHA256SUMS.txt --clobber
           else
-            gh release create "$GITHUB_REF_NAME" WorkedUp-*-arm64.dmg SHA256SUMS.txt \
-              --title "WorkedUp $GITHUB_REF_NAME" \
-              --notes "Unsigned Mac app for Apple Silicon. The first time, right-click WorkedUp in Applications and choose Open. Then run \`npx playwright install chromium\` once (see the README). Check the download against SHA256SUMS.txt."
+            gh release create "$GITHUB_REF_NAME" Offerward-*-arm64.dmg SHA256SUMS.txt \
+              --title "Offerward $GITHUB_REF_NAME" \
+              --notes "Unsigned Mac app for Apple Silicon. The first time, right-click Offerward in Applications and choose Open. Then run \`npx playwright install chromium\` once (see the README). Check the download against SHA256SUMS.txt."
           fi

@@ -65,8 +65,8 @@ function envDefaults(): CoreConfig {
 
 // On globalThis so every bundle copy of this module (Next compiles instrumentation and routes
 // separately) shares one configuration and one "database is open" record.
-const g = globalThis as unknown as { __workedupCore?: { overrides: Partial<CoreConfig>; openDataDir: string | null } };
-const state = () => (g.__workedupCore ??= { overrides: {}, openDataDir: null });
+const g = globalThis as unknown as { __offerwardCore?: { overrides: Partial<CoreConfig>; openDataDir: string | null } };
+const state = () => (g.__offerwardCore ??= { overrides: {}, openDataDir: null });
 
 const sameDir = (a: string, b: string) => path.resolve(a) === path.resolve(b);
 
@@ -134,5 +134,5 @@ export function forgetOpenDatabaseForTests() {
 
 /** Clears overrides. Keeps the open-database record, since the connection is still bound to it. */
 export function resetCoreConfigForTests() {
-  g.__workedupCore = { overrides: {}, openDataDir: state().openDataDir };
+  g.__offerwardCore = { overrides: {}, openDataDir: state().openDataDir };
 }

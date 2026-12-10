@@ -1,5 +1,5 @@
 # Usage: python3 apps/desktop/scripts/make-logo.py apps/desktop/assets/brand
-# Generates the WorkedUp logo set (anime style, primary colours) into apps/desktop/assets/brand.
+# Generates the Offerward logo set (anime style, primary colours) into apps/desktop/assets/brand.
 import math, os, sys
 OUT = sys.argv[1]
 # Bold hot colours, matte: flat tonal shades, no white shine. Primary blue only for the AI circuit in the arm.
@@ -86,7 +86,7 @@ def fist(mono=None, arm_bottom=480, arm_exits=False):
 
 def head(vb, w, h, desc):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{w}" height="{h}" role="img" aria-labelledby="t d">\n'
-            f'  <title id="t">WorkedUp</title>\n  <desc id="d">{desc}</desc>\n')
+            f'  <title id="t">Offerward</title>\n  <desc id="d">{desc}</desc>\n')
 
 SPARKLES = lambda line=INK: "\n    ".join([star4(404, 104, 30, WHITE, line), star4(110, 120, 20, WHITE, line), star4(430, 300, 16, BURST_IN, line)])
 
@@ -119,23 +119,23 @@ mono = lambda fill, line, d: head("130 100 252 392", 252, 392, f"A raised robot 
 '''
 # 4. Horizontal lockup: the mark, then an anime title wordmark (system fonts: outline the text before print).
 TITLE = "font-family=\"'Arial Black', 'Helvetica Neue', Arial, sans-serif\" font-size=\"98\" font-weight=\"900\" font-style=\"italic\" letter-spacing=\"-2\""
-lock = head("0 0 860 230", 860, 230, "The WorkedUp robot fist beside the WorkedUp wordmark.") + f'''  <g transform="translate(6 4) scale(.46)">
+lock = head("0 0 860 230", 860, 230, "The Offerward robot fist beside the Offerward wordmark.") + f'''  <g transform="translate(6 4) scale(.46)">
     {burst(256, 232, 214, 168, 14, BURST_OUT, INK, 10)}
     {burst(256, 232, 164, 134, 14, BURST_IN, "none", 0)}
     {SPARKLES()}
     {fist(arm_bottom=478)}
   </g>
   <g transform="translate(236 0)">
-    <text x="8" y="140" {TITLE} fill="{INK}">Worked<tspan>Up</tspan></text>
-    <text x="0" y="132" {TITLE} fill="#d62828" stroke="{INK}" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Worked<tspan fill="#f77f00">Up</tspan></text>
+    <text x="8" y="140" {TITLE} fill="{INK}">Offer<tspan>ward</tspan></text>
+    <text x="0" y="132" {TITLE} fill="#d62828" stroke="{INK}" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Offer<tspan fill="#f77f00">ward</tspan></text>
     <path d="M6 160H560" stroke="{YEL}" stroke-width="14" stroke-linecap="round"/>
     <path d="M6 160H560" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 18"/>
     <text x="8" y="206" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" font-weight="700" letter-spacing="5" fill="{INK}">AUTOMATION THAT WORKS FOR YOU</text>
   </g>
 </svg>
 '''
-files = {"workedup-icon.svg": icon, "workedup-mark.svg": mark, "workedup-mark-mono-dark.svg": mono("#0a0a0a", "#ffffff", "for light backgrounds"),
-         "workedup-mark-mono-light.svg": mono("#ffffff", "#0a0a0a", "for dark backgrounds"), "workedup-logo-horizontal.svg": lock}
+files = {"offerward-icon.svg": icon, "offerward-mark.svg": mark, "offerward-mark-mono-dark.svg": mono("#0a0a0a", "#ffffff", "for light backgrounds"),
+         "offerward-mark-mono-light.svg": mono("#ffffff", "#0a0a0a", "for dark backgrounds"), "offerward-logo-horizontal.svg": lock}
 for name, svg in files.items():
     with open(os.path.join(OUT, name), "w") as f: f.write(svg)
 print("wrote", ", ".join(files))

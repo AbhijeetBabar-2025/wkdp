@@ -1,18 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t d">
-  <title id="t">WorkedUp</title>
-  <desc id="d">A raised robot fist in hot red, orange and yellow, bursting out of an anime impact star on a blue tile.</desc>
-  <defs><clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath></defs>
-  <g clip-path="url(#tile)">
-    <rect width="512" height="512" fill="#d62828"/>
-    <path d="M256 236L956.0 236.0L945.4 357.6ZM256 236L913.8 475.4L862.2 586.0ZM256 236L792.2 686.0L706.0 772.2ZM256 236L606.0 842.2L495.4 893.8ZM256 236L377.6 925.4L256.0 936.0ZM256 236L134.4 925.4L16.6 893.8ZM256 236L-94.0 842.2L-194.0 772.2ZM256 236L-280.2 686.0L-350.2 586.0ZM256 236L-401.8 475.4L-433.4 357.6ZM256 236L-444.0 236.0L-433.4 114.4ZM256 236L-401.8 -3.4L-350.2 -114.0ZM256 236L-280.2 -214.0L-194.0 -300.2ZM256 236L-94.0 -370.2L16.6 -421.8ZM256 236L134.4 -453.4L256.0 -464.0ZM256 236L377.6 -453.4L495.4 -421.8ZM256 236L606.0 -370.2L706.0 -300.2ZM256 236L792.2 -214.0L862.2 -114.0ZM256 236L913.8 -3.4L945.4 114.4Z" fill="#e2412f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 10 460 480" width="460" height="480" role="img" aria-labelledby="t d">
+  <title id="t">Offerward</title>
+  <desc id="d">A raised robot fist in hot red, orange and yellow, bursting out of an anime impact star.</desc>
+  <g>
     <polygon points="256.0,18.0 293.4,68.2 348.9,39.2 360.7,100.7 423.3,98.6 407.4,159.1 464.6,184.4 424.0,232.0 464.6,279.6 407.4,304.9 423.3,365.4 360.7,363.3 348.9,424.8 293.4,395.8 256.0,446.0 218.6,395.8 163.1,424.8 151.3,363.3 88.7,365.4 104.6,304.9 47.4,279.6 88.0,232.0 47.4,184.4 104.6,159.1 88.7,98.6 151.3,100.7 163.1,39.2 218.6,68.2" fill="#f77f00" stroke="#140808" stroke-width="10" stroke-linejoin="round"/>
     <polygon points="256.0,68.0 285.8,101.4 327.2,84.2 339.5,127.2 384.2,129.7 376.7,173.9 415.9,195.5 390.0,232.0 415.9,268.5 376.7,290.1 384.2,334.3 339.5,336.8 327.2,379.8 285.8,362.6 256.0,396.0 226.2,362.6 184.8,379.8 172.5,336.8 127.8,334.3 135.3,290.1 96.1,268.5 122.0,232.0 96.1,195.5 135.3,173.9 127.8,129.7 172.5,127.2 184.8,84.2 226.2,101.4" fill="#ffba08" stroke="none" stroke-width="0" stroke-linejoin="round"/>
     <path d="M404 74Q409.4 98.6 434 104Q409.4 109.4 404 134Q398.6 109.4 374 104Q398.6 98.6 404 74Z" fill="#fff3e0" stroke="#140808" stroke-width="5" stroke-linejoin="round"/>
     <path d="M110 100Q113.6 116.4 130 120Q113.6 123.6 110 140Q106.4 123.6 90 120Q106.4 116.4 110 100Z" fill="#fff3e0" stroke="#140808" stroke-width="5" stroke-linejoin="round"/>
     <path d="M430 284Q432.88 297.12 446 300Q432.88 302.88 430 316Q427.12 302.88 414 300Q427.12 297.12 430 284Z" fill="#ffba08" stroke="#140808" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M184 352H328L346 512H166Z" fill="#57494a"/>
-    <path d="M290 352H328L346 512H300Z" fill="#3a2f30"/>
-    <path d="M184 352H328L346 512H166Z" fill="none" stroke="#140808" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M184 352H328L342 468Q343 478 333 478H179Q169 478 170 468Z" fill="#57494a"/>
+    <path d="M290 352H328L342 468Q343 478 333 478H298Z" fill="#3a2f30"/>
+    <path d="M184 352H328L342 468Q343 478 333 478H179Q169 478 170 468Z" fill="none" stroke="#140808" stroke-width="10" stroke-linejoin="round"/>
     <path d="M214 372V396L232 414V470M298 372V390L282 406V470" fill="none" stroke="#3a86ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="214" cy="372" r="7" fill="#ffba08" stroke="#140808" stroke-width="4"/>
     <circle cx="298" cy="372" r="7" fill="#ffba08" stroke="#140808" stroke-width="4"/>

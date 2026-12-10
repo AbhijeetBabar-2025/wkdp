@@ -1,5 +1,5 @@
 import { scoped } from "@/lib/session";
-import { importableFiles, listResumes } from "@workedup/core/resumes";
+import { importableFiles, listResumes } from "@offerward/core/resumes";
 import { AnswersBank } from "@/components/AnswersBank";
 import { Nav } from "@/components/Nav";
 import { ResultForm } from "@/components/ResultForm";

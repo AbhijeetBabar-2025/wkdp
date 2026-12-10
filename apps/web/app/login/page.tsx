@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { sessionAccount } from "@/lib/session";
-import { linkedinConfigured } from "@workedup/core/linkedin";
-import { googleSignInConfigured } from "@workedup/core/googleSignIn";
+import { linkedinConfigured } from "@offerward/core/linkedin";
+import { googleSignInConfigured } from "@offerward/core/googleSignIn";
 import { localSignInEnabled } from "@/lib/profile";
 
 const ERRORS: Record<string, string> = {
@@ -9,7 +9,7 @@ const ERRORS: Record<string, string> = {
   linkedin_denied: "LinkedIn sign-in was cancelled.",
   bad_state: "Sign-in expired — try again.",
   linkedin_failed: "LinkedIn sign-in failed. Check the server log.",
-  no_verified_email: "That account didn't share a verified email address, so it can't open a WorkedUp account.",
+  no_verified_email: "That account didn't share a verified email address, so it can't open a Offerward account.",
   google_not_configured: "Add GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET to .env first (see README).",
   google_denied: "Google sign-in was cancelled.",
   google_failed: "Google sign-in failed. Check the server log.",

@@ -10,10 +10,10 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 // Real core code in a real account scope; only the cookie lookup is replaced.
 vi.mock("@/lib/session", async () => {
   const [{ withAccount }, { findOrCreateAccount }, { ensureProfile }, { get }] = await Promise.all([
-    import("@workedup/core/account"),
-    import("@workedup/core/accounts"),
+    import("@offerward/core/account"),
+    import("@offerward/core/accounts"),
     import("@/lib/profile"),
-    import("@workedup/core/db"),
+    import("@offerward/core/db"),
   ]);
   const testAccount = findOrCreateAccount({ email: "actions@example.com", provider: "google" });
   const ctx = () => {
@@ -29,11 +29,11 @@ vi.mock("@/lib/session", async () => {
 
 import { scoped } from "@/lib/session";
 import { dismissCheckManuallyAction, markAppliedManuallyAction, queuePostingAction, saveAiCapAction, savePrefsAction, skipPostingAction } from "../app/engine-actions";
-import { getPosting, setPostingState, upsertPosting } from "@workedup/core/discovery/postings";
-import { getPref, parsePrefNumber, setPref } from "@workedup/core/engine/prefs";
-import { all, run } from "@workedup/core/db";
-import { withAccount } from "@workedup/core/account";
-import { findOrCreateAccount } from "@workedup/core/accounts";
+import { getPosting, setPostingState, upsertPosting } from "@offerward/core/discovery/postings";
+import { getPref, parsePrefNumber, setPref } from "@offerward/core/engine/prefs";
+import { all, run } from "@offerward/core/db";
+import { withAccount } from "@offerward/core/account";
+import { findOrCreateAccount } from "@offerward/core/accounts";
 
 // Same account the mocked scoped() runs actions in, so the test's own core calls see the same database.
 const testAccount = findOrCreateAccount({ email: "actions@example.com", provider: "google" });

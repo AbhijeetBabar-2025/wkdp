@@ -1,23 +1,23 @@
-import { withAccount } from "@workedup/core/account";
-import type { AccountRow } from "@workedup/core/accounts";
-import { BANK_FIELDS, getAnswers, missingEssentials } from "@workedup/core/apply/answers";
-import { canAutoApply } from "@workedup/core/ats/detect";
-import { getSetting } from "@workedup/core/db";
-import { addFavorite, listFavorites, removeFavorite, setFavoriteEnabled } from "@workedup/core/discovery/favorites";
-import { FEED_NAMES } from "@workedup/core/discovery/feeds";
-import { listPostings, type Posting, type PostingState } from "@workedup/core/discovery/postings";
-import { checkNow, dismissCheckManually, markAppliedManually, queuePosting, saveAiCap, saveAnswers, savePrefs, skipPosting, validId } from "@workedup/core/engine/actions";
-import { aiLimitHolds, todayDigest } from "@workedup/core/engine/pipeline";
-import { DEFAULT_PREFS, dryRunDaysLeft, getPref, isDryRun, isPaused, NUMERIC_BOUNDS, prefList, setPref, type PrefKey } from "@workedup/core/engine/prefs";
-import { needsYouCount } from "@workedup/core/events";
-import { disconnectGmail, gmailAccount, googleAuthUrl, googleConfigured, googleExchange } from "@workedup/core/gmail";
-import { aiLabel, aiReady, provider } from "@workedup/core/llm";
-import { listResumes, saveResume, setDefaultResume } from "@workedup/core/resumes";
-import { safeUrl } from "@workedup/core/safe";
-import { syncNow } from "@workedup/core/sync";
-import { monthSpend } from "@workedup/core/usage";
-import { listRuns } from "@workedup/core/engine/history";
-import { acceptTerms, TERMS, TERMS_VERSION, termsAccepted } from "@workedup/core/terms";
+import { withAccount } from "@offerward/core/account";
+import type { AccountRow } from "@offerward/core/accounts";
+import { BANK_FIELDS, getAnswers, missingEssentials } from "@offerward/core/apply/answers";
+import { canAutoApply } from "@offerward/core/ats/detect";
+import { getSetting } from "@offerward/core/db";
+import { addFavorite, listFavorites, removeFavorite, setFavoriteEnabled } from "@offerward/core/discovery/favorites";
+import { FEED_NAMES } from "@offerward/core/discovery/feeds";
+import { listPostings, type Posting, type PostingState } from "@offerward/core/discovery/postings";
+import { checkNow, dismissCheckManually, markAppliedManually, queuePosting, saveAiCap, saveAnswers, savePrefs, skipPosting, validId } from "@offerward/core/engine/actions";
+import { aiLimitHolds, todayDigest } from "@offerward/core/engine/pipeline";
+import { DEFAULT_PREFS, dryRunDaysLeft, getPref, isDryRun, isPaused, NUMERIC_BOUNDS, prefList, setPref, type PrefKey } from "@offerward/core/engine/prefs";
+import { needsYouCount } from "@offerward/core/events";
+import { disconnectGmail, gmailAccount, googleAuthUrl, googleConfigured, googleExchange } from "@offerward/core/gmail";
+import { aiLabel, aiReady, provider } from "@offerward/core/llm";
+import { listResumes, saveResume, setDefaultResume } from "@offerward/core/resumes";
+import { safeUrl } from "@offerward/core/safe";
+import { syncNow } from "@offerward/core/sync";
+import { monthSpend } from "@offerward/core/usage";
+import { listRuns } from "@offerward/core/engine/history";
+import { acceptTerms, TERMS, TERMS_VERSION, termsAccepted } from "@offerward/core/terms";
 import { connectGmailLoopback } from "./gmailConnect";
 import type { DesktopSecret, DesktopSetting, Store } from "./store";
 import type { ApiName, ApiReply } from "../shared/names";
@@ -218,7 +218,7 @@ export function createApi(deps: ApiDeps) {
       // The window sends the version it showed: accepting an older notice than the current one does nothing.
       if (obj(arg).version !== TERMS_VERSION) return fail("The notice changed while it was open. Read it again, then accept.");
       acceptTerms();
-      return ok("Thanks. WorkedUp can now fill and send applications, starting with a 7-day dry run.");
+      return ok("Thanks. Offerward can now fill and send applications, starting with a 7-day dry run.");
     },
     async openLicenses() {
       const err = await deps.openLicenses();
@@ -262,7 +262,7 @@ export function createApi(deps: ApiDeps) {
     },
     async disconnectGmail() {
       disconnectGmail();
-      return ok("Gmail disconnected. To remove WorkedUp's access completely, also remove it at myaccount.google.com/permissions.");
+      return ok("Gmail disconnected. To remove Offerward's access completely, also remove it at myaccount.google.com/permissions.");
     },
     async syncInbox() {
       if (!gmailAccount()) return fail("Connect Gmail first.");
@@ -285,7 +285,7 @@ export async function callApi(api: ReturnType<typeof createApi>, account: Accoun
   try {
     return await withAccount(account, () => api[name as ApiName](arg));
   } catch (e) {
-    console.error(`[workedup-desktop] ${name} failed:`, errMsg(e));
+    console.error(`[offerward-desktop] ${name} failed:`, errMsg(e));
     return { ok: false, message: `That didn't work: ${errMsg(e)}` };
   }
 }

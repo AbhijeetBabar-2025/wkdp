@@ -43,8 +43,8 @@ export function costOf(e: Omit<UsageEntry, "purpose">): number | null {
 
 type Tag = { runId?: number; purpose?: Purpose };
 // On globalThis so every bundle copy shares one tag store (like the account scope).
-const g = globalThis as unknown as { __workedupUsageTag?: AsyncLocalStorage<Tag> };
-const tags = () => (g.__workedupUsageTag ??= new AsyncLocalStorage<Tag>());
+const g = globalThis as unknown as { __offerwardUsageTag?: AsyncLocalStorage<Tag> };
+const tags = () => (g.__offerwardUsageTag ??= new AsyncLocalStorage<Tag>());
 
 /** Tag every AI call made inside fn (and what it awaits): the apply run it belongs to, or a purpose that overrides the call's own. */
 export function withUsageTag<T>(tag: Tag, fn: () => T): T {

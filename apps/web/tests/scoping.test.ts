@@ -42,7 +42,7 @@ describe("every core-touching entry point runs inside an account scope", () => {
   });
 
   describe("scan negative fixtures", () => {
-    const imp = `import { get } from "@workedup/core/db";\nimport { scoped } from "@/lib/session";\n`;
+    const imp = `import { get } from "@offerward/core/db";\nimport { scoped } from "@/lib/session";\n`;
     it("flags an unwrapped child component next to a wrapped one", () => {
       const s = `${imp}export default async function Page() {\n  return scoped(async () => <Child />);\n}\nfunction Child() {\n  const r = get("x");\n  return <p>{r}</p>;\n}\n`;
       expect(componentProblems(s)).toEqual([expect.stringContaining("Child")]);
@@ -66,7 +66,7 @@ describe("every core-touching entry point runs inside an account scope", () => {
     });
     it("accepts correctly scoped shapes and pure-module-only files", () => {
       expect(serverActionProblems(`"use server";\nexport const a = async (fd: FormData) => {\n  return scoped(async () => 1);\n};\nexport async function b(x: { y: number }) {\n  return scoped(() => 2);\n}\n`)).toEqual([]);
-      expect(componentProblems(`import { displayStatus } from "@workedup/core/status";\nexport function Card() {\n  return <p />;\n}\n`)).toEqual([]);
+      expect(componentProblems(`import { displayStatus } from "@offerward/core/status";\nexport function Card() {\n  return <p />;\n}\n`)).toEqual([]);
     });
   });
 

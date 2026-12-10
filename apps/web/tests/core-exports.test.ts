@@ -11,7 +11,7 @@ const walk = (d: string): string[] =>
   fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
     e.name === "node_modules" || e.name === ".next" ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 
-describe("@workedup/core exports", () => {
+describe("@offerward/core exports", () => {
   it("lists every subpath explicitly (no wildcard)", () => {
     expect(Object.keys(exportsMap).filter((k) => k.includes("*"))).toEqual([]);
   });
@@ -23,7 +23,7 @@ describe("@workedup/core exports", () => {
   it("exports every subpath the web app imports", () => {
     const used = new Set<string>();
     for (const f of walk(WEB).filter((f) => /\.(ts|tsx|mts)$/.test(f))) {
-      for (const m of fs.readFileSync(f, "utf8").matchAll(/@workedup\/core\/([\w/.-]+)/g)) used.add(`./${m[1]}`);
+      for (const m of fs.readFileSync(f, "utf8").matchAll(/@offerward\/core\/([\w/.-]+)/g)) used.add(`./${m[1]}`);
     }
     expect(used.size).toBeGreaterThan(20);
     expect([...used].filter((s) => !(s in exportsMap)).sort()).toEqual([]);

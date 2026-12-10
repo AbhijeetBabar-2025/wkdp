@@ -1,6 +1,6 @@
 import { scoped } from "@/lib/session";
 import Link from "next/link";
-import { get } from "@workedup/core/db";
+import { get } from "@offerward/core/db";
 import type { User } from "@/lib/session";
 
 const LINKS = [

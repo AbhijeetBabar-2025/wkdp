@@ -161,13 +161,13 @@ describe("UI ↔ backend flows", { timeout: 90_000 }, () => {
 
   it("the usage agreement comes first; accepting it shows the auto-apply panel, and History is listed", async () => {
     await go("/");
-    const notice = page.locator("section[aria-label='Before WorkedUp applies for you']");
+    const notice = page.locator("section[aria-label='Before Offerward applies for you']");
     await notice.waitFor();
     expect(await page.locator("section[aria-label='Auto-apply']").count()).toBe(0);
     await notice.locator("button:has-text('I understand and accept')").click();
     await page.waitForSelector("section[aria-label='Auto-apply']");
     await page.reload();
-    expect(await page.locator("section[aria-label='Before WorkedUp applies for you']").count()).toBe(0);
+    expect(await page.locator("section[aria-label='Before Offerward applies for you']").count()).toBe(0);
     await go("/history");
     await page.waitForSelector("h1:has-text('HISTORY')");
   });

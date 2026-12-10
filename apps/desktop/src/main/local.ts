@@ -1,6 +1,6 @@
-import { withAccount } from "@workedup/core/account";
-import { findOrCreateAccount, type AccountRow } from "@workedup/core/accounts";
-import { get, run } from "@workedup/core/db";
+import { withAccount } from "@offerward/core/account";
+import { findOrCreateAccount, type AccountRow } from "@offerward/core/accounts";
+import { get, run } from "@offerward/core/db";
 
 // The desktop build has no sign-in: one local account, created on first start. The person's real
 // contact details live in the answers bank, as on the web.

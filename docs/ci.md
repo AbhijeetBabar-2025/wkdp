@@ -15,7 +15,7 @@ Pushing a tag like `v0.2.0` runs `.github/workflows/release.yml`: the same check
 ## One-time SonarQube setup (Mac mini)
 
 1. `cd infra/sonarqube && SONAR_DB_PASSWORD=<pick one> docker compose up -d` — wait ~1 min, open http://localhost:9000, log in with SonarQube's initial admin account and set a new password when prompted. The compose file binds to localhost only and has no default DB password.
-2. Create a project manually: key `workedup`. Generate a **project analysis token**.
+2. Create a project manually: key `offerward`. Generate a **project analysis token**.
 3. Install a GitHub self-hosted runner on the Mac mini: GitHub → repo → Settings → Actions → Runners → *New self-hosted runner* (macOS, ARM64); follow the commands; when asked for labels add `macmini`. Run it as a service: `./svc.sh install && ./svc.sh start`.
 4. GitHub → repo → Settings → Environments → create (or reuse) an environment, e.g. `job-hunt-hq`:
    - Secret `SONAR_TOKEN` = the token from step 2

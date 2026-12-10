@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { linkedinExchange } from "@workedup/core/linkedin";
+import { linkedinExchange } from "@offerward/core/linkedin";
 import { checkOAuthState } from "@/lib/session";
 import { completeSignIn } from "@/lib/signin";
 

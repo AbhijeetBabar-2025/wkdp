@@ -24,7 +24,7 @@ function GmailStep() {
   const waiting = connect.busy || data.connecting;
   return (
     <Step n={4} title="Connect Gmail (optional)" done={!!data.account} optional>
-      <p className="small" style={{ margin: 0, maxWidth: 680 }}>Reads job emails and LinkedIn job alerts, keeps applications up to date and drafts replies. Replies are sent only when you click Send. WorkedUp asks Google to read your mail and to create drafts.</p>
+      <p className="small" style={{ margin: 0, maxWidth: 680 }}>Reads job emails and LinkedIn job alerts, keeps applications up to date and drafts replies. Replies are sent only when you click Send. Offerward asks Google to read your mail and to create drafts.</p>
       {data.account ? (
         <div className="row">
           <span className="tag green">Connected</span><span className="mono">{data.account}</span>
@@ -73,12 +73,12 @@ export function Setup({ status, go }: { status: StatusT | null; go: (screen: "an
   const ai = useAction();
   const resume = useAction();
   const [choice, setChoice] = useState<"claude" | "lmstudio" | null>(null);
-  if (!data) return <><PageHead kicker="First run" title="Set up WorkedUp" /><Loading error={error} /></>;
+  if (!data) return <><PageHead kicker="First run" title="Set up Offerward" /><Loading error={error} /></>;
   const provider = choice ?? data.provider;
   const keySet = data.secrets.ANTHROPIC_API_KEY || data.secrets.ANTHROPIC_AUTH_TOKEN;
   return (
     <>
-      <PageHead kicker="First run" title="Set up WorkedUp" />
+      <PageHead kicker="First run" title="Set up Offerward" />
       <p className="muted" style={{ marginBottom: 16, maxWidth: 680 }}>Everything stays on this Mac. Your AI key goes in the macOS Keychain; nothing is sent anywhere except to the AI you choose and the job sites it applies to.</p>
       {data.problem && <div className="card soft-red" role="alert" style={{ marginBottom: 14 }}>{data.problem}</div>}
       <div className="steps">
@@ -141,7 +141,7 @@ export function Setup({ status, go }: { status: StatusT | null; go: (screen: "an
         <GmailStep />
 
         <section className="card small row" aria-label="Legal">
-          <span className="muted">WorkedUp is open source (Apache License 2.0).</span>
+          <span className="muted">Offerward is open source (Apache License 2.0).</span>
           <button type="button" className="btn btn-sm" onClick={() => call("openLicenses")}>Open-source licenses</button>
           <button type="button" className="btn btn-sm" onClick={() => call("openLink", { url: `${REPO}/blob/main/PRIVACY.md` })}>Privacy</button>
           <button type="button" className="btn btn-sm" onClick={() => call("openLink", { url: `${REPO}/blob/main/docs/RESPONSIBLE_USE.md` })}>Responsible use</button>

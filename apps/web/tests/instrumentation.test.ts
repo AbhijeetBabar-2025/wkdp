@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@next/env", () => ({ loadEnvConfig: vi.fn() }));
-vi.mock("@workedup/core/config", () => ({ configureCore: vi.fn(), coreConfig: () => ({ singleAccount: false }) }));
-vi.mock("@workedup/core/lifecycle", () => ({ resumeActiveAccounts: vi.fn(() => 0), startSessionSweep: vi.fn() }));
+vi.mock("@offerward/core/config", () => ({ configureCore: vi.fn(), coreConfig: () => ({ singleAccount: false }) }));
+vi.mock("@offerward/core/lifecycle", () => ({ resumeActiveAccounts: vi.fn(() => 0), startSessionSweep: vi.fn() }));
 
-import { configureCore } from "@workedup/core/config";
-import { resumeActiveAccounts, startSessionSweep } from "@workedup/core/lifecycle";
+import { configureCore } from "@offerward/core/config";
+import { resumeActiveAccounts, startSessionSweep } from "@offerward/core/lifecycle";
 import { register } from "../instrumentation";
 import path from "node:path";
 import { repoRoot } from "../lib/root";

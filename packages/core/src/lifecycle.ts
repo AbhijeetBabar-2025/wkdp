@@ -33,7 +33,7 @@ async function stopSignedOut(accountId: number) {
 }
 
 const SWEEP_MS = 60_000;
-const gs = globalThis as unknown as { __workedupSessionSweep?: unknown; __workedupSweeping?: boolean };
+const gs = globalThis as unknown as { __offerwardSessionSweep?: unknown; __offerwardSweeping?: boolean };
 
 /** Accounts whose background is running but whose sessions have all expired: stop them like a last sign-out. */
 export async function sweepSignedOut(now = new Date()): Promise<number[]> {
@@ -48,16 +48,16 @@ export async function sweepSignedOut(now = new Date()): Promise<number[]> {
  * It runs from its own timer, never from inside an account's tick, so waiting for that tick can't deadlock.
  */
 export function startSessionSweep(): unknown {
-  if (gs.__workedupSessionSweep) return gs.__workedupSessionSweep;
+  if (gs.__offerwardSessionSweep) return gs.__offerwardSessionSweep;
   const t = setInterval(() => {
-    if (gs.__workedupSweeping) return;                   // the previous sweep is still waiting for a tick
-    gs.__workedupSweeping = true;
+    if (gs.__offerwardSweeping) return;                   // the previous sweep is still waiting for a tick
+    gs.__offerwardSweeping = true;
     sweepSignedOut()
       .catch((err) => console.error("[job-hunt] session sweep failed; retrying next minute:", err instanceof Error ? err.message : err))
-      .finally(() => (gs.__workedupSweeping = false));
+      .finally(() => (gs.__offerwardSweeping = false));
   }, SWEEP_MS);
   t.unref();
-  gs.__workedupSessionSweep = t;
+  gs.__offerwardSessionSweep = t;
   return t;
 }
 

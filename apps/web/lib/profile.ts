@@ -1,4 +1,4 @@
-import { get, run } from "@workedup/core/db";
+import { get, run } from "@offerward/core/db";
 
 export const localSignInEnabled = () => process.env.LOCAL_SIGNIN === "1";
 

@@ -11,8 +11,8 @@ export type CoreEvents = {
 type Name = keyof CoreEvents;
 type Fn<K extends Name> = (e: CoreEvents[K]) => void;
 
-const g = globalThis as unknown as { __workedupEvents?: Map<Name, Set<Fn<Name>>>; __workedupNeedsYou?: Map<number, number> };
-const map = () => (g.__workedupEvents ??= new Map());
+const g = globalThis as unknown as { __offerwardEvents?: Map<Name, Set<Fn<Name>>>; __offerwardNeedsYou?: Map<number, number> };
+const map = () => (g.__offerwardEvents ??= new Map());
 
 export const coreEvents = {
   on<K extends Name>(name: K, fn: Fn<K>) {
@@ -53,7 +53,7 @@ export function needsYouCount(): number {
 }
 
 // Needs-you baseline per account id.
-const baselines = () => (g.__workedupNeedsYou ??= new Map<number, number>());
+const baselines = () => (g.__offerwardNeedsYou ??= new Map<number, number>());
 
 /** Call after any posting state change; emits only when the current account's count actually changed. */
 export function notifyNeedsYou() {

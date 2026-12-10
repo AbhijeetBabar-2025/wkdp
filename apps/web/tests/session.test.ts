@@ -2,10 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { configureCore } from "@workedup/core/config";
-import { withAccount } from "@workedup/core/account";
-import { findOrCreateAccount } from "@workedup/core/accounts";
-import { get } from "@workedup/core/db";
+import { configureCore } from "@offerward/core/config";
+import { withAccount } from "@offerward/core/account";
+import { findOrCreateAccount } from "@offerward/core/accounts";
+import { get } from "@offerward/core/db";
 import { ensureProfile, localSignInEnabled } from "../lib/profile";
 
 configureCore({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), "jh-signin-")) });
