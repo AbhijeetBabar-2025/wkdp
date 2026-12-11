@@ -18,7 +18,7 @@ describe("core lint boundary", () => {
     ['export const load = () => import("react");\n'],
     ['export const load = () => import("@/lib/session");\n'],
     ['export const load = () => import("../../../apps/web/lib/session");\n'],
-    ['export const load = () => import("@workedup/web/lib/session");\n'],
+    ['export const load = () => import("@offerward/web/lib/session");\n'],
     ['// eslint-disable-next-line @typescript-eslint/no-require-imports\nexport const r = require("next/server");\n'],
   ])("rejects %s", async (code) => {
     expect(await boundaryErrors(code)).toHaveLength(1);

@@ -12,14 +12,14 @@ let dataDir = "";
 export default async function setup(project: TestProject) {
   dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "jobhunt-e2e-"));
   process.env.JOB_HUNT_DATA = dataDir;
-  const { configureCore } = await import("@workedup/core/config");
+  const { configureCore } = await import("@offerward/core/config");
   configureCore({ dataDir });
-  const { withAccount } = await import("@workedup/core/account");
-  const { findOrCreateAccount } = await import("@workedup/core/accounts");
+  const { withAccount } = await import("@offerward/core/account");
+  const { findOrCreateAccount } = await import("@offerward/core/accounts");
   const guest = findOrCreateAccount({ email: "guest@local", provider: "guest" });
   await withAccount(guest, async () => {
-    const { seed, dummy } = await import("@workedup/core/testing/seed");
-    const { run } = await import("@workedup/core/db");
+    const { seed, dummy } = await import("@offerward/core/testing/seed");
+    const { run } = await import("@offerward/core/db");
     const { apps } = await seed();
     const xssId = run(
       "INSERT INTO applications(company, company_key, role, status, url, last_activity_at) VALUES(?, 'evil', ?, 'applied', ?, ?)",

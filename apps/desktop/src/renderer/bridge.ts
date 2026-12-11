@@ -3,11 +3,11 @@ import type { ApiName, ApiReply } from "../shared/names";
 
 declare global {
   interface Window {
-    workedup: { call(name: ApiName, arg?: unknown): Promise<ApiReply>; onChanged(fn: () => void): () => void };
+    offerward: { call(name: ApiName, arg?: unknown): Promise<ApiReply>; onChanged(fn: () => void): () => void };
   }
 }
 
-export const call = (name: ApiName, arg?: unknown) => window.workedup.call(name, arg);
+export const call = (name: ApiName, arg?: unknown) => window.offerward.call(name, arg);
 
 /** Load a read call, and load it again whenever the main process says something changed. */
 export function useRead<T>(name: ApiName, arg?: unknown): { data: T | null; error: string | null; reload: () => void } {
@@ -18,7 +18,7 @@ export function useRead<T>(name: ApiName, arg?: unknown): { data: T | null; erro
   }, [name, key]);
   useEffect(() => {
     load();
-    return window.workedup.onChanged(load);
+    return window.offerward.onChanged(load);
   }, [load]);
   return { ...state, reload: load };
 }

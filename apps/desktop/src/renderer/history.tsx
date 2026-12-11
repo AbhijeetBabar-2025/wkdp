@@ -15,7 +15,7 @@ export function History() {
     <>
       <PageHead kicker="Every run" title="History" />
       {!data ? <Loading error={error} /> : data.length === 0 ? (
-        <div className="card empty">Nothing has been filled or sent yet. Each application WorkedUp fills, dry run or live, is listed here.</div>
+        <div className="card empty">Nothing has been filled or sent yet. Each application Offerward fills, dry run or live, is listed here.</div>
       ) : (
         <div className="card" style={{ padding: 0 }}>
           <table className="list">
@@ -57,7 +57,7 @@ export function Agreement() {
       <ol className="stack" style={{ margin: 0, paddingLeft: 20, gap: 8 }}>
         {data.points.map((p) => <li key={p}>{p}</li>)}
       </ol>
-      <p className="small muted" style={{ margin: 0 }}>Until you accept, WorkedUp still finds and scores jobs, but fills and sends nothing.</p>
+      <p className="small muted" style={{ margin: 0 }}>Until you accept, Offerward still finds and scores jobs, but fills and sends nothing.</p>
       <div className="row">
         <button className="btn btn-primary" disabled={act.busy} onClick={() => act.run("acceptTerms", { version: data.version })}>I understand and accept</button>
         <Status result={act.result} />

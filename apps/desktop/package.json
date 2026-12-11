@@ -1,10 +1,10 @@
 {
-  "name": "@workedup/desktop",
-  "productName": "WorkedUp",
+  "name": "@offerward/desktop",
+  "productName": "Offerward",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "private": true,
-  "description": "WorkedUp for the Mac: auto-apply in the menu bar",
+  "description": "Offerward for the Mac: auto-apply in the menu bar",
   "main": "dist/main.cjs",
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -17,7 +17,7 @@
     "playwright": "^1.63.0"
   },
   "devDependencies": {
-    "@workedup/core": "*",
+    "@offerward/core": "*",
     "electron": "45.6.1",
     "electron-builder": "^26.18.0",
     "react": "19.2.8",

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { googleSignInConfigured, googleSignInUrl } from "@workedup/core/googleSignIn";
+import { googleSignInConfigured, googleSignInUrl } from "@offerward/core/googleSignIn";
 import { newOAuthState } from "@/lib/session";
 
 export async function GET(req: Request) {

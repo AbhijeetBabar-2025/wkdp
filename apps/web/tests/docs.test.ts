@@ -13,14 +13,14 @@ describe("onboarding docs", () => {
     expect(s).toContain("BEGIN:nextjs-agent-rules");
   });
 
-  it("the workedup-dev skill has frontmatter and the core recipes", () => {
-    const s = read(".claude/skills/workedup-dev/SKILL.md");
-    expect(s).toMatch(/^---\nname: workedup-dev\ndescription: .+\n---/);
+  it("the offerward-dev skill has frontmatter and the core recipes", () => {
+    const s = read(".claude/skills/offerward-dev/SKILL.md");
+    expect(s).toMatch(/^---\nname: offerward-dev\ndescription: .+\n---/);
     for (const must of ["withAccount", "scoped(", "scopedApi(", "npm run typecheck", "globalThis"]) expect(s, must).toContain(must);
   });
 
   it("the skill's run-it-safely recipe copies the multi-account layout, not one app.db (m9)", () => {
-    const s = read(".claude/skills/workedup-dev/SKILL.md");
+    const s = read(".claude/skills/offerward-dev/SKILL.md");
     const step = s.slice(s.indexOf("**Run it safely.**"), s.indexOf("5. **Before committing:**"));
     for (const must of ["accounts.db", "users/<id>/app.db", "guest/", "legacy", "VACUUM INTO"]) expect(step, must).toContain(must);
   });

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { scopedApi } from "@/lib/session";
-import { screenshotDir } from "@workedup/core/apply/engine";
+import { screenshotDir } from "@offerward/core/apply/engine";
 
 const NAME = /^posting-\d+-run-\d+(-after)?\.png$/;
 

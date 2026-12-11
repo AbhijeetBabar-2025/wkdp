@@ -1,7 +1,7 @@
 # Unsigned macOS build (Apple Silicon), published on GitHub Releases by .github/workflows/release.yml.
 # Signing, notarisation and auto-update come later.
-appId: app.workedup.desktop
-productName: WorkedUp
+appId: app.offerward.desktop
+productName: Offerward
 directories:
   output: release
 files:
@@ -25,7 +25,7 @@ asarUnpack:
 mac:
   category: public.app-category.productivity
   # The robot-fist logo on Apple's icon grid (assets/brand; regenerate with scripts/make-logo.py)
-  icon: assets/brand/workedup-app-icon-1024.png
+  icon: assets/brand/offerward-app-icon-1024.png
   target:
     - target: dmg
       arch: [arm64]
@@ -33,4 +33,4 @@ mac:
   extendInfo:
     LSUIElement: false
 dmg:
-  title: WorkedUp
+  title: Offerward

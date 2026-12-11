@@ -5,14 +5,14 @@ import { API_NAMES, type ApiName, type ApiReply } from "./shared/names";
 // No Node, no ipcRenderer, no file system reaches the page.
 const allowed = new Set<string>(API_NAMES);
 
-contextBridge.exposeInMainWorld("workedup", {
+contextBridge.exposeInMainWorld("offerward", {
   call(name: ApiName, arg?: unknown): Promise<ApiReply> {
     if (!allowed.has(name)) return Promise.resolve({ ok: false, message: "Unknown request." });
-    return ipcRenderer.invoke("workedup:call", name, arg);
+    return ipcRenderer.invoke("offerward:call", name, arg);
   },
   onChanged(fn: () => void): () => void {
     const listener = () => fn();
-    ipcRenderer.on("workedup:changed", listener);
-    return () => ipcRenderer.removeListener("workedup:changed", listener);
+    ipcRenderer.on("offerward:changed", listener);
+    return () => ipcRenderer.removeListener("offerward:changed", listener);
   },
 });

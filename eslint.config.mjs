@@ -3,7 +3,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
 // Module specifiers packages/core may not load: Next.js, React, the web app's "@/" alias, the web app itself.
-const CORE_FORBIDDEN = String.raw`/^(next|react|react-dom)(\/|$)|^@\/|\/apps\/|^@workedup\/web/`;
+const CORE_FORBIDDEN = String.raw`/^(next|react|react-dom)(\/|$)|^@\/|\/apps\/|^@offerward\/web/`;
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -32,7 +32,7 @@ const eslintConfig = defineConfig([
           { group: ["next", "next/*"], message: "packages/core must not depend on Next.js." },
           { group: ["react", "react-dom", "react/*", "react-dom/*"], message: "packages/core must not depend on React." },
           { group: ["@/*"], message: "Use relative imports inside packages/core." },
-          { group: ["**/apps/**", "@workedup/web", "@workedup/web/*"], message: "packages/core must not import the web app." },
+          { group: ["**/apps/**", "@offerward/web", "@offerward/web/*"], message: "packages/core must not import the web app." },
         ],
       }],
       // no-restricted-imports only sees static imports; this catches import() and require() of the same modules.

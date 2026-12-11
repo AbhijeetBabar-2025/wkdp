@@ -1,30 +1,31 @@
 import fs from "node:fs";
 import path from "node:path";
 import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, Notification, safeStorage, session, shell, Tray, type IpcMainInvokeEvent } from "electron";
-import { configureCore } from "@workedup/core/config";
-import { withAccount } from "@workedup/core/account";
-import type { AccountRow } from "@workedup/core/accounts";
-import { stopAllBackground } from "@workedup/core/background";
-import { coreEvents, needsYouCount } from "@workedup/core/events";
-import { startAccount } from "@workedup/core/lifecycle";
-import { setPref, isPaused } from "@workedup/core/engine/prefs";
-import { checkNow } from "@workedup/core/engine/actions";
+import { configureCore } from "@offerward/core/config";
+import { withAccount } from "@offerward/core/account";
+import type { AccountRow } from "@offerward/core/accounts";
+import { stopAllBackground } from "@offerward/core/background";
+import { coreEvents, needsYouCount } from "@offerward/core/events";
+import { startAccount } from "@offerward/core/lifecycle";
+import { setPref, isPaused } from "@offerward/core/engine/prefs";
+import { checkNow } from "@offerward/core/engine/actions";
 import { callApi, createApi } from "./api";
 import { localAccount } from "./local";
 import { needsYouNotice, outcomeNotice, trayTitle, type Notice } from "./notify";
-import { desktopPaths } from "./paths";
+import { desktopPaths, moveOldDataFolder } from "./paths";
 import { SECRET_NAMES, SETTING_NAMES, Store, type DesktopSecret, type DesktopSetting } from "./store";
 import { READS, type ApiName } from "../shared/names";
 
 // Electron wiring only: everything the window can do is in api.ts, and the work is the core's.
 
-// Tests (and a second profile) point the app at another folder; otherwise ~/Library/Application Support/WorkedUp.
-app.setName("WorkedUp");
-app.setPath("userData", process.env.WORKEDUP_DESKTOP_HOME || path.join(app.getPath("appData"), "WorkedUp"));
+// Tests (and a second profile) point the app at another folder; otherwise ~/Library/Application Support/Offerward.
+app.setName("Offerward");
+if (!process.env.OFFERWARD_DESKTOP_HOME && moveOldDataFolder(app.getPath("appData"))) console.log("[offerward-desktop] moved the WorkedUp data folder to Offerward");
+app.setPath("userData", process.env.OFFERWARD_DESKTOP_HOME || path.join(app.getPath("appData"), "Offerward"));
 
 const MAX_RESUME_BYTES = 10 * 1024 * 1024;
 const RENDERER = path.join(__dirname, "renderer", "index.html");
-const log = (...a: unknown[]) => console.log("[workedup-desktop]", ...a);
+const log = (...a: unknown[]) => console.log("[offerward-desktop]", ...a);
 
 let win: BrowserWindow | null = null;
 let tray: Tray | null = null;
@@ -38,7 +39,7 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on("second-instance", () => showWindow());
   app.whenReady().then(start).catch((err) => {
-    dialog.showErrorBox("WorkedUp couldn't start", err instanceof Error ? err.message : String(err));
+    dialog.showErrorBox("Offerward couldn't start", err instanceof Error ? err.message : String(err));
     app.exit(1);
   });
 }
@@ -66,7 +67,7 @@ function start() {
     openLicenses: () => shell.openPath(app.isPackaged ? path.join(process.resourcesPath, "THIRD_PARTY_LICENSES.txt") : path.join(__dirname, "THIRD_PARTY_LICENSES.txt")),
   });
 
-  ipcMain.handle("workedup:call", async (event: IpcMainInvokeEvent, name: unknown, arg: unknown) => {
+  ipcMain.handle("offerward:call", async (event: IpcMainInvokeEvent, name: unknown, arg: unknown) => {
     if (!fromOurWindow(event)) return { ok: false, message: "Unknown request." };
     const reply = await callApi(api, account, name, arg);
     if (reply.ok && !READS.includes(name as ApiName)) changed();
@@ -88,7 +89,7 @@ function start() {
   coreEvents.on("background:error", (e) => e.accountId === account.id && log(`${e.source} error:`, e.message));
 
   // Packaged builds take the icon from the bundle; when run from the repo, show the logo in the Dock too.
-  if (!app.isPackaged) app.dock?.setIcon(path.join(__dirname, "assets", "brand", "workedup-app-icon-1024.png"));
+  if (!app.isPackaged) app.dock?.setIcon(path.join(__dirname, "assets", "brand", "offerward-app-icon-1024.png"));
   lockDownSessions();
   lastNeedsYou = withAccount(account, needsYouCount);
   startAccount(account);
@@ -115,7 +116,7 @@ function createWindow(): BrowserWindow {
     height: 820,
     minWidth: 820,
     minHeight: 560,
-    title: "WorkedUp",
+    title: "Offerward",
     backgroundColor: "#faf8f3",
     show: false,
     webPreferences: { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
@@ -145,7 +146,7 @@ function showWindow() {
 }
 
 function changed() {
-  win?.webContents.send("workedup:changed");
+  win?.webContents.send("offerward:changed");
   refreshTray();
 }
 
@@ -164,7 +165,7 @@ function trayImage() {
 
 function createTray() {
   tray = new Tray(trayImage());
-  tray.setToolTip("WorkedUp");
+  tray.setToolTip("Offerward");
   refreshTray();
 }
 
@@ -176,11 +177,11 @@ function refreshTray() {
     { label: needs ? `${needs} need${needs === 1 ? "s" : ""} you` : "Nothing needs you", enabled: false },
     { label: paused ? "Auto-apply paused" : "Auto-apply running", enabled: false },
     { type: "separator" },
-    { label: "Open WorkedUp", click: showWindow },
+    { label: "Open Offerward", click: showWindow },
     { label: paused ? "Resume auto-apply" : "Pause auto-apply", click: () => { withAccount(account, () => setPref("paused", paused ? "0" : "1")); changed(); } },
     { label: "Check jobs now", click: () => { void withAccount(account, checkNow).then((r) => { notify({ title: r.ok ? "Checked for jobs" : "Check for jobs had problems", body: r.message.slice(0, 240) }); changed(); }); } },
     { type: "separator" },
-    { label: "Quit WorkedUp", click: () => app.quit() },
+    { label: "Quit Offerward", click: () => app.quit() },
   ]));
 }
 

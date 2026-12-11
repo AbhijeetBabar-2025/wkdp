@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { googleSignInExchange } from "@workedup/core/googleSignIn";
+import { googleSignInExchange } from "@offerward/core/googleSignIn";
 import { checkOAuthState } from "@/lib/session";
 import { completeSignIn } from "@/lib/signin";
 

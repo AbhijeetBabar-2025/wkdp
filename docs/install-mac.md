@@ -1,13 +1,13 @@
 # Install on a Mac (beta)
 
-The Mac app (see the README) is the simplest way to use WorkedUp on a Mac. If you prefer the web app with several accounts, you can still run it like an installed Mac app. A small background service starts the server when you log in, and Safari puts the app in your Dock in its own window.
+The Mac app (see the README) is the simplest way to use Offerward on a Mac. If you prefer the web app with several accounts, you can still run it like an installed Mac app. A small background service starts the server when you log in, and Safari puts the app in your Dock in its own window.
 
 This takes about 10 minutes. It assumes you have already done the steps under **Run** in the [README](../README.md): `.env` filled in, and `npm install` done.
 
 ## 1. Build once
 
 ```bash
-cd /path/to/workedup   # where you cloned it
+cd /path/to/offerward   # where you cloned it
 npm run build
 ```
 
@@ -15,18 +15,18 @@ Run `npm run build` again after every `git pull`. Then restart the service as de
 
 ## 2. Start the server at login
 
-Create `~/Library/LaunchAgents/com.workedup.jobhunt.plist`:
+Create `~/Library/LaunchAgents/com.offerward.jobhunt.plist`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>com.workedup.jobhunt</string>
+  <key>Label</key><string>com.offerward.jobhunt</string>
   <key>ProgramArguments</key>
   <array>
     <string>/bin/zsh</string><string>-lc</string>
-    <string>cd "/path/to/workedup" &amp;&amp; exec npm run start -- -p 3000 -H 127.0.0.1</string>
+    <string>cd "/path/to/offerward" &amp;&amp; exec npm run start -- -p 3000 -H 127.0.0.1</string>
   </array>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
@@ -42,7 +42,7 @@ Create `~/Library/LaunchAgents/com.workedup.jobhunt.plist`:
 Load it:
 
 ```bash
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.workedup.jobhunt.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.offerward.jobhunt.plist
 curl -sI http://localhost:3000 | head -1   # expect an HTTP status line
 ```
 
@@ -57,9 +57,9 @@ The app is now in the Dock, Launchpad and Spotlight. It opens in its own window 
 
 | To… | Run |
 |---|---|
-| Restart after a rebuild | `launchctl kickstart -k gui/$(id -u)/com.workedup.jobhunt` |
+| Restart after a rebuild | `launchctl kickstart -k gui/$(id -u)/com.offerward.jobhunt` |
 | See logs | `tail -f /tmp/jobhunt.log` |
-| Stop until next login | `launchctl bootout gui/$(id -u)/com.workedup.jobhunt` |
+| Stop until next login | `launchctl bootout gui/$(id -u)/com.offerward.jobhunt` |
 | Uninstall | Run the stop command, delete the plist, then drag the Dock app out of `~/Applications` |
 
 ## Troubleshooting

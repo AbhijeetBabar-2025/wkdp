@@ -11,9 +11,9 @@ import { loadEnvConfig } from "@next/env";
 import { dataRootFor } from "../lib/dataRoot";
 import { parseLiveDryArgs } from "../lib/liveDryArgs";
 import { repoRoot } from "../lib/root";
-import type { Account } from "@workedup/core/account";
-import type { BrowserDriver } from "@workedup/core/browser/driver";
-import { snapshotDb } from "@workedup/core/sqliteSnapshot"; // no db import: JOB_HUNT_DATA must be set before lib/db loads
+import type { Account } from "@offerward/core/account";
+import type { BrowserDriver } from "@offerward/core/browser/driver";
+import { snapshotDb } from "@offerward/core/sqliteSnapshot"; // no db import: JOB_HUNT_DATA must be set before lib/db loads
 
 // The repo's .env, as the app loads it (AI provider, keys, models), before anything reads process.env.
 loadEnvConfig(repoRoot(), true, undefined, true);
@@ -39,8 +39,8 @@ async function main() {
       process.env.JOB_HUNT_SINGLE_ACCOUNT = "1"; // before the first core import
     }
     process.env.JOB_HUNT_DATA = tmp;
-    const { withAccount, SINGLE_ACCOUNT } = await import("@workedup/core/account");
-    const { findAccountByEmail } = await import("@workedup/core/accounts");
+    const { withAccount, SINGLE_ACCOUNT } = await import("@offerward/core/account");
+    const { findAccountByEmail } = await import("@offerward/core/accounts");
     let account: Account = SINGLE_ACCOUNT;
     if (email) {
       const found = findAccountByEmail(email);
@@ -59,14 +59,14 @@ async function main() {
     if (fs.existsSync(path.join(realDir, "resumes"))) fs.cpSync(path.join(realDir, "resumes"), path.join(tmpDir, "resumes"), { recursive: true });
 
     await withAccount(account, async () => {
-      const { canAutoApply, detectApplySite, detectFromUrl } = await import("@workedup/core/ats/detect");
-      const { listBoardJobs } = await import("@workedup/core/ats/boards");
-      const { postingFromBoardJob, upsertPosting, setPostingState, getPosting } = await import("@workedup/core/discovery/postings");
-      const { matchPosting } = await import("@workedup/core/match/matcher");
-      const { applyPosting } = await import("@workedup/core/apply/engine");
-      const { launchDriver } = await import("@workedup/core/browser/driver");
-      const { get } = await import("@workedup/core/db");
-      const { saveResume } = await import("@workedup/core/resumes");
+      const { canAutoApply, detectApplySite, detectFromUrl } = await import("@offerward/core/ats/detect");
+      const { listBoardJobs } = await import("@offerward/core/ats/boards");
+      const { postingFromBoardJob, upsertPosting, setPostingState, getPosting } = await import("@offerward/core/discovery/postings");
+      const { matchPosting } = await import("@offerward/core/match/matcher");
+      const { applyPosting } = await import("@offerward/core/apply/engine");
+      const { launchDriver } = await import("@offerward/core/browser/driver");
+      const { get } = await import("@offerward/core/db");
+      const { saveResume } = await import("@offerward/core/resumes");
       // --resume: added to the temporary copy only, never to your real data.
       const chosenResume = resumeFile ? await saveResume(path.basename(resumeFile), fs.readFileSync(resumeFile)) : null;
       if (chosenResume) console.log(`Using resume ${path.basename(resumeFile!)}`);

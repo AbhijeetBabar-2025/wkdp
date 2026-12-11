@@ -1,7 +1,7 @@
 import { scoped } from "@/lib/session";
-import { getPref } from "@workedup/core/engine/prefs";
-import { FEEDS, FEED_NAMES, enabledFeeds, feedChecks } from "@workedup/core/discovery/feeds";
-import { discoverCompaniesOn, listCompanies } from "@workedup/core/discovery/companies";
+import { getPref } from "@offerward/core/engine/prefs";
+import { FEEDS, FEED_NAMES, enabledFeeds, feedChecks } from "@offerward/core/discovery/feeds";
+import { discoverCompaniesOn, listCompanies } from "@offerward/core/discovery/companies";
 import { saveSourcesAction } from "@/app/engine-actions";
 import { BuildProfileButton } from "./BuildProfileButton";
 

@@ -1,6 +1,6 @@
 // Read-only: copies a database with VACUUM INTO and prints row counts, so the old and new layouts can be compared.
-// Usage: npm -w @workedup/web exec tsx scripts/compare-real.ts [path/to/app.db]            (default: <data root>/app.db; single-account mode)
-//        npm -w @workedup/web exec tsx scripts/compare-real.ts --claimed you@x.com [path/to/legacy/app.db]
+// Usage: npm -w @offerward/web exec tsx scripts/compare-real.ts [path/to/app.db]            (default: <data root>/app.db; single-account mode)
+//        npm -w @offerward/web exec tsx scripts/compare-real.ts --claimed you@x.com [path/to/legacy/app.db]
 //          compares the legacy backup app.db (default: the newest <data root>/legacy-backup-*/app.db) against that
 //          claimed account's app.db inside the data root.
 // <data root> is $JOB_HUNT_DATA when set (as the app does), else <repo>/data.
@@ -15,7 +15,7 @@ const TABLES = ["applications", "postings", "drafts", "emails", "app_events", "r
 type Counts = { tables: Record<string, number>; byStatus: string };
 
 async function counts(): Promise<Counts> {
-  const { all } = await import("@workedup/core/db");
+  const { all } = await import("@offerward/core/db");
   const tables: Record<string, number> = {};
   for (const t of TABLES) tables[t] = all<{ n: number }>(`SELECT COUNT(*) n FROM ${t}`)[0].n;
   const byStatus = all<{ status: string; n: number }>("SELECT status, COUNT(*) n FROM applications GROUP BY status ORDER BY status")
@@ -45,13 +45,13 @@ async function main() {
   if (!fs.existsSync(src)) throw new Error(`No database at ${src}`);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "jh-compare-"));
   try {
-    const { snapshotDb } = await import("@workedup/core/sqliteSnapshot");
-    const { withAccount, SINGLE_ACCOUNT } = await import("@workedup/core/account");
+    const { snapshotDb } = await import("@offerward/core/sqliteSnapshot");
+    const { withAccount, SINGLE_ACCOUNT } = await import("@offerward/core/account");
     if (!email) {
       process.env.JOB_HUNT_SINGLE_ACCOUNT = "1";
       console.log("Single-account mode.");
       snapshotDb(src, path.join(tmp, "app.db"));
-      const { configureCore } = await import("@workedup/core/config");
+      const { configureCore } = await import("@offerward/core/config");
       configureCore({ dataDir: tmp });
       print(await withAccount(SINGLE_ACCOUNT, counts));
       return;
@@ -61,9 +61,9 @@ async function main() {
     const accountsDb = path.join(dataRoot, "accounts.db");
     if (!fs.existsSync(accountsDb)) throw new Error(`No account for ${email}`);
     snapshotDb(accountsDb, path.join(tmp, "accounts.db"));
-    const { configureCore } = await import("@workedup/core/config");
+    const { configureCore } = await import("@offerward/core/config");
     configureCore({ dataDir: tmp });
-    const { findAccountByEmail } = await import("@workedup/core/accounts");
+    const { findAccountByEmail } = await import("@offerward/core/accounts");
     const account = findAccountByEmail(email);
     if (!account) throw new Error(`No account for ${email}`);
     const claimedDb = path.join(dataRoot, account.folder, "app.db");

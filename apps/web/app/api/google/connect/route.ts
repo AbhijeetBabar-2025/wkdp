@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { googleAuthUrl, googleConfigured } from "@workedup/core/gmail";
+import { googleAuthUrl, googleConfigured } from "@offerward/core/gmail";
 import { newOAuthState, scoped } from "@/lib/session";
 
 export async function GET(req: Request) {

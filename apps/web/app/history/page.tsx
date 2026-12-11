@@ -1,5 +1,5 @@
 import { scoped } from "@/lib/session";
-import { listRuns } from "@workedup/core/engine/history";
+import { listRuns } from "@offerward/core/engine/history";
 import { Nav } from "@/components/Nav";
 
 const RESULT: Record<string, [string, string]> = {
@@ -19,7 +19,7 @@ export default async function HistoryPage() {
           <p className="kicker">Every run</p>
           <h1 className="mb-6 text-4xl font-bold tracking-tight">HISTORY</h1>
           {runs.length === 0 ? (
-            <p className="card p-5">Nothing has been filled or sent yet. Each application WorkedUp fills, dry run or live, is listed here.</p>
+            <p className="card p-5">Nothing has been filled or sent yet. Each application Offerward fills, dry run or live, is listed here.</p>
           ) : (
             <div className="card overflow-x-auto p-0">
               <table className="w-full text-left text-sm">

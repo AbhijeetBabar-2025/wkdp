@@ -5,7 +5,7 @@ const SCOPED_START = /^\s*return\s+scoped(Api)?\(/;
 
 /** True when the file value-imports (not `import type`) any core module other than the pure allowlist. */
 export function importsCoreValue(s: string): boolean {
-  const re = /^import\s+(?!type\b)[^;]*?from\s+["']@workedup\/core(?:\/([\w/.-]+))?["']/gm;
+  const re = /^import\s+(?!type\b)[^;]*?from\s+["']@offerward\/core(?:\/([\w/.-]+))?["']/gm;
   for (const m of s.matchAll(re)) if (!PURE_CORE.has(m[1] ?? "")) return true;
   return false;
 }

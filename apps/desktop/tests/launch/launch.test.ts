@@ -3,11 +3,11 @@ import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { _electron as electron, type ElectronApplication, type Page } from "playwright";
-import { configureCore } from "@workedup/core/config";
-import { withAccount } from "@workedup/core/account";
-import { findOrCreateAccount } from "@workedup/core/accounts";
-import { upsertPosting } from "@workedup/core/discovery/postings";
-import { closeAllDbsForTests, closeAccountsDbForTests } from "@workedup/core/db";
+import { configureCore } from "@offerward/core/config";
+import { withAccount } from "@offerward/core/account";
+import { findOrCreateAccount } from "@offerward/core/accounts";
+import { upsertPosting } from "@offerward/core/discovery/postings";
+import { closeAllDbsForTests, closeAccountsDbForTests } from "@offerward/core/db";
 
 const APP = path.resolve(import.meta.dirname, "../..");
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "wu-launch-"));
@@ -25,7 +25,7 @@ beforeAll(async () => {
   closeAccountsDbForTests();
 
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("JOB_HUNT_") && !k.startsWith("ANTHROPIC_")));
-  app = await electron.launch({ args: [APP], env: { ...env, WORKEDUP_DESKTOP_HOME: home, AUTO_APPLY_ENABLED: "0", ANTHROPIC_CONFIG_DIR: "/nonexistent/anthropic-config" } });
+  app = await electron.launch({ args: [APP], env: { ...env, OFFERWARD_DESKTOP_HOME: home, AUTO_APPLY_ENABLED: "0", ANTHROPIC_CONFIG_DIR: "/nonexistent/anthropic-config" } });
   page = await app.firstWindow();
   page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
   page.on("pageerror", (e) => problems.push(e.message));
@@ -38,13 +38,13 @@ afterAll(async () => {
 
 describe("the desktop app", () => {
   it("asks for the usage agreement first, then opens on Setup, with its data in its own folder", async () => {
-    const notice = page.getByRole("region", { name: "Before WorkedUp applies for you" });
+    const notice = page.getByRole("region", { name: "Before Offerward applies for you" });
     await notice.waitFor();
     expect(await page.getByRole("navigation", { name: "Screens" }).isVisible()).toBe(true);
     expect(await page.getByRole("button", { name: "Check jobs now" }).count()).toBe(0); // no engine controls until accepted
     if (process.env.WU_SHOTS) await page.screenshot({ path: path.join(process.env.WU_SHOTS, "agreement.png") });
     await notice.getByRole("button", { name: "I understand and accept" }).click();
-    await page.getByRole("heading", { name: "Set up WorkedUp" }).waitFor();
+    await page.getByRole("heading", { name: "Set up Offerward" }).waitFor();
     // The licenses of every bundled package ship with the app, and Setup links to them, Privacy and Responsible use.
     const lic = fs.readFileSync(path.join(APP, "dist", "THIRD_PARTY_LICENSES.txt"), "utf8");
     for (const name of ["googleapis", "react", "zod", "@anthropic-ai/sdk"]) expect(lic).toMatch(new RegExp(`^${name.replace("/", "\\/")} \\d`, "m"));
@@ -66,8 +66,8 @@ describe("the desktop app", () => {
   });
 
   it("gives the page no Node, no require and no Electron", async () => {
-    expect(await page.evaluate(() => [typeof (window as unknown as { require?: unknown }).require, typeof (globalThis as unknown as { process?: unknown }).process, Object.keys(window.workedup).sort().join(",")])).toEqual(["undefined", "undefined", "call,onChanged"]);
-    expect(await page.evaluate(() => window.workedup.call("nope" as never))).toEqual({ ok: false, message: "Unknown request." });
+    expect(await page.evaluate(() => [typeof (window as unknown as { require?: unknown }).require, typeof (globalThis as unknown as { process?: unknown }).process, Object.keys(window.offerward).sort().join(",")])).toEqual(["undefined", "undefined", "call,onChanged"]);
+    expect(await page.evaluate(() => window.offerward.call("nope" as never))).toEqual({ ok: false, message: "Unknown request." });
   });
 
   it("saves answers and lists a posting", async () => {

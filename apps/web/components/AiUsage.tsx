@@ -1,5 +1,5 @@
 import { scoped } from "@/lib/session";
-import { aiCap, monthSpend, usageSummary, type UsageRow } from "@workedup/core/usage";
+import { aiCap, monthSpend, usageSummary, type UsageRow } from "@offerward/core/usage";
 import { saveAiCapAction } from "@/app/engine-actions";
 import { ResultForm } from "./ResultForm";
 import { tokens, usd } from "@/lib/money";

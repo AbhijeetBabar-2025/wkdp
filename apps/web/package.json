@@ -1,5 +1,5 @@
 {
-  "name": "@workedup/web",
+  "name": "@offerward/web",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "private": true,
@@ -14,7 +14,7 @@
     "demo:fresh": "tsx scripts/demo.ts --fresh"
   },
   "dependencies": {
-    "@workedup/core": "*",
+    "@offerward/core": "*",
     "next": "16.5.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",

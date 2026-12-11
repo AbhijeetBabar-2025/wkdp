@@ -191,7 +191,7 @@ describe("I2: background stops when sessions expire", () => {
       expect((first as NodeJS.Timeout).hasRef()).toBe(false);
     } finally {
       clearInterval(first as NodeJS.Timeout);
-      (globalThis as { __workedupSessionSweep?: unknown }).__workedupSessionSweep = undefined;
+      (globalThis as { __offerwardSessionSweep?: unknown }).__offerwardSessionSweep = undefined;
     }
   });
 });

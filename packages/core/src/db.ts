@@ -206,8 +206,8 @@ function ensureColumn(conn: DatabaseSync, table: string, column: string, ddl: st
 
 type Open = { dir: string; conn: DatabaseSync };
 // On globalThis so every bundle copy shares one connection per account.
-const g = globalThis as unknown as { __workedupDbs?: Map<number, Open> };
-const conns = () => (g.__workedupDbs ??= new Map());
+const g = globalThis as unknown as { __offerwardDbs?: Map<number, Open> };
+const conns = () => (g.__offerwardDbs ??= new Map());
 
 /** Bring an app database (possibly from an older release) up to the current schema. */
 export function migrateAppDb(conn: DatabaseSync): void {
@@ -285,11 +285,11 @@ CREATE INDEX IF NOT EXISTS sessions_account ON sessions(account_id);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
 `;
 
-const ga = globalThis as unknown as { __workedupAccountsDb?: DatabaseSync };
+const ga = globalThis as unknown as { __offerwardAccountsDb?: DatabaseSync };
 
 /** data/accounts.db: who can sign in and their live sessions. Never holds tracker data. */
 export function accountsDb(): DatabaseSync {
-  if (!ga.__workedupAccountsDb) {
+  if (!ga.__offerwardAccountsDb) {
     const root = rootDataDir();
     fs.mkdirSync(root, { recursive: true });
     const conn = new DatabaseSync(path.join(root, "accounts.db"));
@@ -301,14 +301,14 @@ export function accountsDb(): DatabaseSync {
       throw err;
     }
     markDatabaseOpen(root);
-    ga.__workedupAccountsDb = conn;
+    ga.__offerwardAccountsDb = conn;
   }
-  return ga.__workedupAccountsDb;
+  return ga.__offerwardAccountsDb;
 }
 
 export function closeAccountsDbForTests(): void {
-  ga.__workedupAccountsDb?.close();
-  ga.__workedupAccountsDb = undefined;
+  ga.__offerwardAccountsDb?.close();
+  ga.__offerwardAccountsDb = undefined;
 }
 
 type Param = string | number | null;

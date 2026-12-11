@@ -1,17 +1,17 @@
-# Contributing to WorkedUp
+# Contributing to Offerward
 
-Thanks for helping. WorkedUp helps people apply for jobs, so a bug can send a wrong application in someone's name. Changes are welcome, and the safety rules below are not optional.
+Thanks for helping. Offerward helps people apply for jobs, so a bug can send a wrong application in someone's name. Changes are welcome, and the safety rules below are not optional.
 
 ## Set up
 
 You need Node 26 (see `.nvmrc`) and, for the Mac app, macOS on Apple Silicon.
 
 ```bash
-git clone https://github.com/AbhijeetBabar-2025/wkdp.git workedup && cd workedup
+git clone https://github.com/AbhijeetBabar-2025/wkdp.git offerward && cd offerward
 npm install
 npx playwright install chromium   # the browser the engine fills forms in
 npm run demo                      # the web app with dummy data on http://localhost:3100
-npm run desktop                   # the Mac app (keeps its data in ~/Library/Application Support/WorkedUp)
+npm run desktop                   # the Mac app (keeps its data in ~/Library/Application Support/Offerward)
 ```
 
 You don't need any keys to run the tests or the demo. To try the AI parts, use your own Claude API key or LM Studio (see the README).

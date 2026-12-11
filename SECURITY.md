@@ -1,6 +1,6 @@
 # Security
 
-WorkedUp handles resumes, API keys, Gmail access and job applications, so security reports matter a lot to us.
+Offerward handles resumes, API keys, Gmail access and job applications, so security reports matter a lot to us.
 
 ## Reporting a vulnerability
 

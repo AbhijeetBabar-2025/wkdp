@@ -3,8 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { scoped } from "@/lib/session";
-import { run, setSetting } from "@workedup/core/db";
-import { STATUSES, type Status } from "@workedup/core/status";
+import { run, setSetting } from "@offerward/core/db";
+import { STATUSES, type Status } from "@offerward/core/status";
 import {
   addNote,
   createApplication,
@@ -12,14 +12,14 @@ import {
   deleteNote,
   setStatus,
   updateFields,
-} from "@workedup/core/applications";
-import { deleteResume, importFromFolder, saveResume, setDefaultResume, extractText } from "@workedup/core/resumes";
-import { syncNow, resolveReview } from "@workedup/core/sync";
-import { discardDraft, saveDraftEdits, sendPendingDraft } from "@workedup/core/drafts";
-import { disconnectGmail } from "@workedup/core/gmail";
-import { runTool, type ToolKey } from "@workedup/core/tools";
-import { safeUrl } from "@workedup/core/safe";
-import { getApplication } from "@workedup/core/applications";
+} from "@offerward/core/applications";
+import { deleteResume, importFromFolder, saveResume, setDefaultResume, extractText } from "@offerward/core/resumes";
+import { syncNow, resolveReview } from "@offerward/core/sync";
+import { discardDraft, saveDraftEdits, sendPendingDraft } from "@offerward/core/drafts";
+import { disconnectGmail } from "@offerward/core/gmail";
+import { runTool, type ToolKey } from "@offerward/core/tools";
+import { safeUrl } from "@offerward/core/safe";
+import { getApplication } from "@offerward/core/applications";
 
 export type ActionResult = { ok: boolean; message: string };
 

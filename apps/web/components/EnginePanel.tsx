@@ -2,16 +2,16 @@ import { scoped } from "@/lib/session";
 import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
-import { dryRunDaysLeft, isDryRun, isPaused } from "@workedup/core/engine/prefs";
-import { aiLimitHolds, todayDigest } from "@workedup/core/engine/pipeline";
-import { listPostings } from "@workedup/core/discovery/postings";
-import { listFavorites } from "@workedup/core/discovery/favorites";
-import { missingEssentials } from "@workedup/core/apply/answers";
-import { get } from "@workedup/core/db";
-import { safeUrl } from "@workedup/core/safe";
+import { dryRunDaysLeft, isDryRun, isPaused } from "@offerward/core/engine/prefs";
+import { aiLimitHolds, todayDigest } from "@offerward/core/engine/pipeline";
+import { listPostings } from "@offerward/core/discovery/postings";
+import { listFavorites } from "@offerward/core/discovery/favorites";
+import { missingEssentials } from "@offerward/core/apply/answers";
+import { get } from "@offerward/core/db";
+import { safeUrl } from "@offerward/core/safe";
 import { dismissCheckManuallyAction, endDryRunAction, markAppliedManuallyAction, setPausedAction, skipPostingAction } from "@/app/engine-actions";
 import { CheckNowButton } from "./CheckNowButton";
-import { TERMS, TERMS_VERSION, termsAccepted } from "@workedup/core/terms";
+import { TERMS, TERMS_VERSION, termsAccepted } from "@offerward/core/terms";
 import { acceptTermsAction } from "@/app/engine-actions";
 
 export async function EnginePanel() {
@@ -28,7 +28,7 @@ export async function EnginePanel() {
           <p className="kicker">Read this once</p>
           <h2 className="mb-3 text-2xl font-bold">{TERMS.title}</h2>
           <ol className="mb-3 flex list-decimal flex-col gap-2 pl-5">{TERMS.points.map((p) => <li key={p}>{p}</li>)}</ol>
-          <p className="mb-4 text-sm text-muted">Until you accept, WorkedUp still finds and scores jobs, but fills and sends nothing.</p>
+          <p className="mb-4 text-sm text-muted">Until you accept, Offerward still finds and scores jobs, but fills and sends nothing.</p>
           <form action={acceptTermsAction.bind(null, TERMS_VERSION)}><button className="btn btn-primary">I understand and accept</button></form>
         </section>
       );

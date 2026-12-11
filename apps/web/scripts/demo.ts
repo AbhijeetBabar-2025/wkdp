@@ -20,23 +20,23 @@ const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString
 async function seedDemo() {
   process.env.JOB_HUNT_DATA = DATA;
   process.env.JOB_HUNT_SINGLE_ACCOUNT = ""; // an inherited =1 would seed the root folder instead of the guest account
-  const { configureCore } = await import("@workedup/core/config");
+  const { configureCore } = await import("@offerward/core/config");
   configureCore({ dataDir: DATA });
-  const { withAccount } = await import("@workedup/core/account");
-  const { findOrCreateAccount } = await import("@workedup/core/accounts");
+  const { withAccount } = await import("@offerward/core/account");
+  const { findOrCreateAccount } = await import("@offerward/core/accounts");
   const guest = findOrCreateAccount({ email: "guest@local", provider: "guest" });
   await withAccount(guest, seedDemoData);
 }
 
 async function seedDemoData() {
-  const { seed, replayEmails } = await import("@workedup/core/testing/seed");
-  const { get, run } = await import("@workedup/core/db");
-  const { setAnswer } = await import("@workedup/core/apply/answers");
-  const { setPref } = await import("@workedup/core/engine/prefs");
-  const { upsertPosting, setPostingState } = await import("@workedup/core/discovery/postings");
-  const { createApplication, addEvent } = await import("@workedup/core/applications");
-  const { screenshotDir } = await import("@workedup/core/apply/engine");
-  const { costOf } = await import("@workedup/core/usage");
+  const { seed, replayEmails } = await import("@offerward/core/testing/seed");
+  const { get, run } = await import("@offerward/core/db");
+  const { setAnswer } = await import("@offerward/core/apply/answers");
+  const { setPref } = await import("@offerward/core/engine/prefs");
+  const { upsertPosting, setPostingState } = await import("@offerward/core/discovery/postings");
+  const { createApplication, addEvent } = await import("@offerward/core/applications");
+  const { screenshotDir } = await import("@offerward/core/apply/engine");
+  const { costOf } = await import("@offerward/core/usage");
 
   // Tracker: dummy profile, 2 resumes, applications, and the dummy inbox replayed through the real board logic.
   await seed();
@@ -144,7 +144,7 @@ async function seedDemoData() {
 /** Screenshots of the local test forms, so the Needs-you / dry-run cards have something real to show. */
 async function renderShots(): Promise<Record<"greenhouse" | "lever" | "challenge", string>> {
   const { chromium } = await import("playwright");
-  const { screenshotDir } = await import("@workedup/core/apply/engine");
+  const { screenshotDir } = await import("@offerward/core/apply/engine");
   fs.mkdirSync(screenshotDir(), { recursive: true });
   const browser = await chromium.launch();
   const out = {} as Record<"greenhouse" | "lever" | "challenge", string>;

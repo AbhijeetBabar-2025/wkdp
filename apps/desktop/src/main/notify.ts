@@ -1,5 +1,5 @@
-import type { CoreEvents } from "@workedup/core/events";
-import { sanitizeError } from "@workedup/core/events";
+import type { CoreEvents } from "@offerward/core/events";
+import { sanitizeError } from "@offerward/core/events";
 
 // Core events → macOS notifications. Pure, so the wording and the "when" are tested without Electron.
 
@@ -23,7 +23,7 @@ export function outcomeNotice(e: CoreEvents["apply:outcome"]): Notice | null {
 /** Only when more postings need the person than before. */
 export function needsYouNotice(prev: number | undefined, count: number): Notice | null {
   if (prev === undefined || count <= prev) return null;
-  return { title: "WorkedUp needs you", body: count === 1 ? "1 job is waiting for you." : `${count} jobs are waiting for you.` };
+  return { title: "Offerward needs you", body: count === 1 ? "1 job is waiting for you." : `${count} jobs are waiting for you.` };
 }
 
 /** The menu-bar title: the Needs-you count, or nothing. */

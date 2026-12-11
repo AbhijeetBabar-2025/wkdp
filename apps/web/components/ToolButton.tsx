@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { runToolAction } from "@/app/actions";
-import type { ToolKey } from "@workedup/core/tools";
+import type { ToolKey } from "@offerward/core/tools";
 
 export function ToolButton({ appId, tool, label, disabled }: { appId: number; tool: ToolKey; label: string; disabled?: boolean }) {
   const [pending, start] = useTransition();

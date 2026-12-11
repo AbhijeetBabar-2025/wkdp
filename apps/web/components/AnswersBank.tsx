@@ -1,5 +1,5 @@
 import { scoped } from "@/lib/session";
-import { BANK_FIELDS, getAnswers } from "@workedup/core/apply/answers";
+import { BANK_FIELDS, getAnswers } from "@offerward/core/apply/answers";
 import { ResultForm } from "./ResultForm";
 import { saveAnswersAction } from "@/app/engine-actions";
 

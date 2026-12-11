@@ -8,7 +8,7 @@ export async function register() {
     // Configure the core explicitly before anything else uses it. Real data lives at <repo>/data;
     // e2e and demo pass their own JOB_HUNT_DATA. Skills and the resume folder resolve from the
     // repo root, not from the working directory (npm -w runs us from apps/web).
-    const { configureCore, coreConfig } = await import("@workedup/core/config");
+    const { configureCore, coreConfig } = await import("@offerward/core/config");
     configureCore({
       dataDir: process.env.JOB_HUNT_DATA || path.join(root, "data"),
       skillsDirs: [path.join(root, "packages/core/skills"), path.join(root, "..", ".claude", "skills"), path.join(root, "..", ".agents", "skills")],
@@ -19,7 +19,7 @@ export async function register() {
     if (process.env.JOB_HUNT_SINGLE_ACCOUNT === "1" || coreConfig().singleAccount) {
       throw new Error("JOB_HUNT_SINGLE_ACCOUNT is for tests and CLI scripts only; the web app is multi-account.");
     }
-    const { resumeActiveAccounts, startSessionSweep } = await import("@workedup/core/lifecycle");
+    const { resumeActiveAccounts, startSessionSweep } = await import("@offerward/core/lifecycle");
     const n = resumeActiveAccounts();
     startSessionSweep(); // background runs only while the account has a live session: stop it when sessions expire
     if (n) console.log(`[job-hunt] resumed background work for ${n} signed-in account(s)`);

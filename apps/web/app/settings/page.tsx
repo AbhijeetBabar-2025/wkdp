@@ -1,10 +1,10 @@
 import { scoped } from "@/lib/session";
-import { getSetting } from "@workedup/core/db";
-import { gmailAccount, googleConfigured } from "@workedup/core/gmail";
-import { aiLabel, aiReady, aiSetupHint, provider } from "@workedup/core/llm";
-import { legacyClaimAllowed, legacySummary } from "@workedup/core/legacy";
-import { linkedinConfigured } from "@workedup/core/linkedin";
-import { installedSkills } from "@workedup/core/skills";
+import { getSetting } from "@offerward/core/db";
+import { gmailAccount, googleConfigured } from "@offerward/core/gmail";
+import { aiLabel, aiReady, aiSetupHint, provider } from "@offerward/core/llm";
+import { legacyClaimAllowed, legacySummary } from "@offerward/core/legacy";
+import { linkedinConfigured } from "@offerward/core/linkedin";
+import { installedSkills } from "@offerward/core/skills";
 import { PrefsForm } from "@/components/PrefsForm";
 import { SourcesForm } from "@/components/SourcesForm";
 import { Check } from "@/components/Check";

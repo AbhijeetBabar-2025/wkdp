@@ -19,7 +19,7 @@ describe("notifications", () => {
     expect(needsYouNotice(undefined, 3)).toBeNull();
     expect(needsYouNotice(2, 2)).toBeNull();
     expect(needsYouNotice(2, 1)).toBeNull();
-    expect(needsYouNotice(0, 1)).toEqual({ title: "WorkedUp needs you", body: "1 job is waiting for you." });
+    expect(needsYouNotice(0, 1)).toEqual({ title: "Offerward needs you", body: "1 job is waiting for you." });
     expect(needsYouNotice(1, 3)!.body).toBe("3 jobs are waiting for you.");
     expect([trayTitle(0), trayTitle(4)]).toEqual(["", " 4"]);
   });
@@ -27,8 +27,8 @@ describe("notifications", () => {
 
 describe("desktop paths", () => {
   it("keeps data in the app's own folder and finds the skills in development and when packaged", () => {
-    const base = { resourcesPath: "/App.app/Contents/Resources", appPath: "/repo/apps/desktop", userData: "/home/Library/Application Support/WorkedUp" };
-    expect(desktopPaths({ ...base, isPackaged: false })).toEqual({ dataDir: "/home/Library/Application Support/WorkedUp/data", storeDir: base.userData, skillsDirs: ["/repo/packages/core/skills"] });
+    const base = { resourcesPath: "/App.app/Contents/Resources", appPath: "/repo/apps/desktop", userData: "/home/Library/Application Support/Offerward" };
+    expect(desktopPaths({ ...base, isPackaged: false })).toEqual({ dataDir: "/home/Library/Application Support/Offerward/data", storeDir: base.userData, skillsDirs: ["/repo/packages/core/skills"] });
     expect(desktopPaths({ ...base, isPackaged: true }).skillsDirs).toEqual(["/App.app/Contents/Resources/skills"]);
   });
 });

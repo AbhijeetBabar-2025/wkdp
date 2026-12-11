@@ -1,9 +1,9 @@
 ---
-name: workedup-dev
-description: Use when working on the WorkedUp / Job Hunt HQ codebase — adding core features, web pages, routes or server actions, running the app safely, or onboarding to the repo.
+name: offerward-dev
+description: Use when working on the Offerward / Job Hunt HQ codebase — adding core features, web pages, routes or server actions, running the app safely, or onboarding to the repo.
 ---
 
-# Working on WorkedUp
+# Working on Offerward
 
 1. **Orient.** Read `AGENTS.md`, then the newest spec in `docs/superpowers/specs/`. Check `git log --oneline -15`.
 

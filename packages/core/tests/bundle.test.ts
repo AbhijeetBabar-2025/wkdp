@@ -11,7 +11,7 @@ import path from "node:path";
 // core-on-electron CI job) with none of the JOB_HUNT_* environment the other tests rely on.
 const ROOT = path.resolve(import.meta.dirname, "../../..");
 // Under the repo's node_modules so the bundle's external packages resolve as they would in the app.
-const OUT = path.join(ROOT, "node_modules", ".cache", "workedup-bundle-smoke", "core.cjs");
+const OUT = path.join(ROOT, "node_modules", ".cache", "offerward-bundle-smoke", "core.cjs");
 
 let tmp: string;
 beforeAll(async () => {

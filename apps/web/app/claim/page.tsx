@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { legacyClaimAllowed, legacySummary } from "@workedup/core/legacy";
+import { legacyClaimAllowed, legacySummary } from "@offerward/core/legacy";
 import { scoped } from "@/lib/session";
 import { claimLegacyAction, declineLegacyAction } from "@/app/claim-actions";
 

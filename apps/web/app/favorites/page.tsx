@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { scoped } from "@/lib/session";
-import { targetTitles } from "@workedup/core/engine/prefs";
-import { listFavorites, MAX_FAVORITES } from "@workedup/core/discovery/favorites";
+import { targetTitles } from "@offerward/core/engine/prefs";
+import { listFavorites, MAX_FAVORITES } from "@offerward/core/discovery/favorites";
 import { Nav } from "@/components/Nav";
 import { ResultForm } from "@/components/ResultForm";
 import { CheckNowButton } from "@/components/CheckNowButton";

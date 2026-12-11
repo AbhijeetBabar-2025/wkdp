@@ -9,8 +9,8 @@ export interface Account { id: number; folder: string }
 export const SINGLE_ACCOUNT: Account = Object.freeze({ id: 0, folder: "." });
 
 // On globalThis so every bundle copy (Next compiles instrumentation and routes separately) shares one scope.
-const g = globalThis as unknown as { __workedupAccountScope?: AsyncLocalStorage<Account> };
-const scope = () => (g.__workedupAccountScope ??= new AsyncLocalStorage<Account>());
+const g = globalThis as unknown as { __offerwardAccountScope?: AsyncLocalStorage<Account> };
+const scope = () => (g.__offerwardAccountScope ??= new AsyncLocalStorage<Account>());
 
 /** Run fn with `account` as the current account, including everything fn awaits. */
 export function withAccount<T>(account: Account, fn: () => T): T {

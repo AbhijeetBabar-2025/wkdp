@@ -33,7 +33,7 @@ export function connectGmailLoopback(deps: ConnectDeps): Promise<void> {
       };
       const url = new URL(req.url ?? "/", "http://127.0.0.1");
       if (req.method !== "GET" || url.pathname !== "/callback") return reply(404, "Not found", "Nothing here.");
-      if (finished || url.searchParams.get("state") !== state) return reply(400, "Not this sign-in", "This link doesn't belong to the sign-in WorkedUp is waiting for. Start again from WorkedUp.");
+      if (finished || url.searchParams.get("state") !== state) return reply(400, "Not this sign-in", "This link doesn't belong to the sign-in Offerward is waiting for. Start again from Offerward.");
       finished = true;
       const done = (err?: Error) => {
         clearTimeout(timer);
@@ -49,11 +49,11 @@ export function connectGmailLoopback(deps: ConnectDeps): Promise<void> {
       const redirectUri = `http://127.0.0.1:${(server.address() as { port: number }).port}/callback`;
       deps.exchange(url.searchParams.get("code") ?? "", { redirectUri, codeVerifier: verifier }).then(
         () => {
-          reply(200, "Gmail is connected", "You can close this tab and go back to WorkedUp.");
+          reply(200, "Gmail is connected", "You can close this tab and go back to Offerward.");
           done();
         },
         (err: unknown) => {
-          reply(500, "Gmail wasn't connected", "Google didn't accept the sign-in. Go back to WorkedUp and try again.");
+          reply(500, "Gmail wasn't connected", "Google didn't accept the sign-in. Go back to Offerward and try again.");
           done(new Error(`Google didn't accept the sign-in: ${err instanceof Error ? err.message : String(err)}`));
         },
       );
