@@ -11,6 +11,7 @@ export type Favorite = { id: number; company: string; careers_url: string; ats: 
 export type BankField = { key: string; label: string; options?: string[]; essential?: boolean; group: string };
 export type Setup = {
   provider: "claude" | "lmstudio"; aiLabel: string; aiReady: boolean; secrets: Record<string, boolean>;
+  found: { local: { kind: "lmstudio" | "ollama"; url: string; model: string } | null; claudeSignIn: boolean };
   settings: Record<string, string>; problem: string | null; resumes: { id: number; filename: string; isDefault: boolean }[];
 };
 export type Terms = { title: string; points: string[]; version: string; accepted: boolean };

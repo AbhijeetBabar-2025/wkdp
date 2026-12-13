@@ -25,7 +25,7 @@ beforeAll(async () => {
   closeAccountsDbForTests();
 
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("JOB_HUNT_") && !k.startsWith("ANTHROPIC_")));
-  app = await electron.launch({ args: [APP], env: { ...env, OFFERWARD_DESKTOP_HOME: home, AUTO_APPLY_ENABLED: "0", ANTHROPIC_CONFIG_DIR: "/nonexistent/anthropic-config" } });
+  app = await electron.launch({ args: [APP], env: { ...env, OFFERWARD_DESKTOP_HOME: home, AUTO_APPLY_ENABLED: "0", OFFERWARD_LOCAL_AI: "off", ANTHROPIC_CONFIG_DIR: "/nonexistent/anthropic-config" } });
   page = await app.firstWindow();
   page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
   page.on("pageerror", (e) => problems.push(e.message));

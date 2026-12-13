@@ -2,8 +2,8 @@
 
 **An open-source job-hunt assistant that runs on your own computer.** It finds jobs that fit your resume, fills company application forms for you (a 7-day dry run first, so you can check its work), keeps a board of every application up to date from your Gmail, and drafts recruiter replies that are sent only when you click Send.
 
-- **Yours, locally.** No accounts with us, no server, no telemetry. Your data stays on your computer and goes only to the AI you choose (Claude, or a free local model through LM Studio) and to the job sites it applies to.
-- **Bring your own keys.** Your Claude API key, or LM Studio; for Gmail, your own Google OAuth client (5 minutes, steps in the app).
+- **Yours, locally.** No accounts with us, no server, no telemetry. Your data stays on your computer and goes only to the AI you choose (Claude, or a free local model through LM Studio or Ollama) and to the job sites it applies to.
+- **Bring your own AI.** A Claude API key or Claude sign-in, or a local model in LM Studio or Ollama, which Offerward finds by itself; for Gmail, your own Google OAuth client (5 minutes, steps in the app).
 - **Careful by default.** Nothing is submitted until you accept a short usage notice. Then: a 7-day dry run, at most 15 applications a day, 2 per company per 30 days and 4 per job site per hour, one at a time with a pause between, a History of every run, and **Needs you** for anything uncertain (CAPTCHAs, legal questions, missing answers).
 - **Two ways to run it:** the Mac app (menu bar, no sign-in) or the web app (`npm run dev`; several people can share one install, each with a private account).
 
@@ -57,7 +57,7 @@ npm run desktop:dist     # build apps/desktop/release/Offerward-<version>-arm64.
 npx playwright install chromium   # once per Mac: the browser the engine fills forms in
 ```
 
-- **First start** opens Setup: choose Claude (your API key goes in the macOS Keychain through Electron's `safeStorage`) or LM Studio, add a resume file, and fill the answers bank. There is no sign-in: the app uses one local account.
+- **First start** opens Setup: choose Claude (your API key goes in the macOS Keychain through Electron's `safeStorage`, or use an `ant auth login` sign-in) or a local model (found automatically when LM Studio or Ollama is running), add a resume file, and fill the answers bank. There is no sign-in: the app uses one local account.
 - **First of all**, a short usage notice: nothing is filled or sent until you accept it.
 - **Screens:** Needs you, Postings, History (every run, dry run or live), Favorites, Answers, Preferences (including job sources and the monthly AI limit) and Setup. The board and drafts come later.
 - **Gmail (optional, Setup step 4):** create an OAuth client ID of type **Desktop app** in Google Cloud Console (Gmail API enabled, your address added as a test user), and paste its ID and secret into Setup; they go in the Keychain. **Connect Gmail** opens Google in your browser and finishes on a one-time `127.0.0.1` address with PKCE, so no redirect URI needs registering. The inbox then syncs in the background, as in the web app; replies are still sent only when you click Send.
@@ -110,7 +110,7 @@ Known and accepted: `npm audit` reports 3 moderate findings in `sprintf-js`. It 
 
 ## One-time setup
 
-1. **Claude**: put `ANTHROPIC_API_KEY` in `.env`, or skip the key and run `ant auth login` once (a browser sign-in to your Claude Console account; usage is billed there the same way). Emails are classified with Claude Haiku 4.5, and replies and documents are written with Claude Sonnet 5.5. You can override either with `CLASSIFY_MODEL` / `WRITE_MODEL`.
+1. **Claude**: put `ANTHROPIC_API_KEY` in `.env`, or skip the key and run `ant auth login` once (a browser sign-in to your Claude Console account; usage is billed there the same way, and Max, Ultra and Team plans include monthly API credits you can claim in claude.ai under Settings, Billing). Emails are classified with Claude Haiku 4.5, and replies and documents are written with Claude Sonnet 5.5. You can override either with `CLASSIFY_MODEL` / `WRITE_MODEL`.
 2. **Google (Gmail)**:
    - In Google Cloud Console, create a project and enable the **Gmail API**.
    - On the OAuth consent screen, choose External and add yourself as a **Test user**.
@@ -122,12 +122,19 @@ Known and accepted: `npm audit` reports 3 moderate findings in `sprintf-js`. It 
    - Copy the client ID and secret into `.env`.
    - LinkedIn's API only gives name, email and photo, so import your full profile with LinkedIn's **Save to PDF** on the Profile page.
 
-## Local AI (LM Studio) instead of Claude
+## Local AI (LM Studio or Ollama) instead of Claude
 
-Set `AI_PROVIDER=lmstudio` and `LMSTUDIO_URL=http://<mac-mini-ip>:1234/v1` in `.env`. In LM Studio, open the Developer tab, start the server and turn on **Serve on Local Network**.
+**On the same computer, nothing to set.** Start LM Studio's server (Developer tab) with a model loaded, or run Ollama with a model pulled. With no Claude key or sign-in, Offerward finds it by itself:
+- it asks only `127.0.0.1`, ports 1234 and 11434;
+- it uses the model loaded in LM Studio, with its loaded context length;
+- it never loads a model itself.
+
+Settings, Setup or `AI_PROVIDER` always win, and `OFFERWARD_LOCAL_AI=off` turns the search off.
+
+**On another computer**, set `AI_PROVIDER=lmstudio` and `LMSTUDIO_URL=http://<mac-mini-ip>:1234/v1` in `.env`. In LM Studio, open the Developer tab, start the server and turn on **Serve on Local Network**. Ollama works the same way at `http://<ip>:11434/v1`.
 
 - Every AI call (email sorting, replies, fit, tailoring, cover letters) goes to the local model through `packages/core/src/llm.ts`.
-- `LMSTUDIO_CONTEXT` must match the context length the model is loaded with. When a prompt is too long, the ResumeSkills framework text is trimmed. The rules, your resume and the email or job are never cut.
+- `LMSTUDIO_CONTEXT` must match the context length the model is loaded with (found automatically for LM Studio on the same computer; Ollama is assumed to use 4096). When a prompt is too long, the ResumeSkills framework text is trimmed. The rules, your resume and the email or job are never cut.
 - Loading the model with 16k–32k context gives noticeably better replies and fit reports.
 - With Qwen2.5-14B on a Mac mini, sorting takes about 3 s per email, a reply about 30 s and a fit analysis about 70 s.
 

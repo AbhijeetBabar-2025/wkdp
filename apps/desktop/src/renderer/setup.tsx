@@ -76,6 +76,8 @@ export function Setup({ status, go }: { status: StatusT | null; go: (screen: "an
   if (!data) return <><PageHead kicker="First run" title="Set up Offerward" /><Loading error={error} /></>;
   const provider = choice ?? data.provider;
   const keySet = data.secrets.ANTHROPIC_API_KEY || data.secrets.ANTHROPIC_AUTH_TOKEN;
+  const local = data.found.local;
+  const found = [local && `${local.kind === "ollama" ? "Ollama" : "LM Studio"} · ${local.model}`, data.found.claudeSignIn && "Claude sign-in"].filter(Boolean);
   return (
     <>
       <PageHead kicker="First run" title="Set up Offerward" />
@@ -84,8 +86,12 @@ export function Setup({ status, go }: { status: StatusT | null; go: (screen: "an
       <div className="steps">
         <Step n={1} title="Choose your AI" done={data.aiReady}>
           <div className="row" style={{ gap: 18 }} role="radiogroup" aria-label="AI provider">
-            <label className="check"><input type="radio" name="provider" checked={provider === "claude"} onChange={() => setChoice("claude")} /> Claude (Anthropic API key)</label>
-            <label className="check"><input type="radio" name="provider" checked={provider === "lmstudio"} onChange={() => setChoice("lmstudio")} /> LM Studio on this Mac (free, slower)</label>
+            <label className="check"><input type="radio" name="provider" checked={provider === "claude"} onChange={() => setChoice("claude")} /> Claude (API key or Claude sign-in)</label>
+            <label className="check"><input type="radio" name="provider" checked={provider === "lmstudio"} onChange={() => setChoice("lmstudio")} /> A local model: LM Studio or Ollama (free, slower)</label>
+          </div>
+          <div className="row">
+            <span className="small">{found.length ? `Found on this Mac: ${found.join(" · ")}` : "Nothing found on this Mac yet."}</span>
+            <button type="button" className="btn" disabled={ai.busy} onClick={() => ai.run("recheckAi")}>Check this Mac again</button>
           </div>
           {provider === "claude" ? (
             <form className="row" style={{ alignItems: "flex-end" }} onSubmit={async (e) => {
@@ -104,6 +110,10 @@ export function Setup({ status, go }: { status: StatusT | null; go: (screen: "an
               </label>
               <button className="btn btn-primary" disabled={ai.busy}>Save</button>
               {data.secrets.ANTHROPIC_API_KEY && <button type="button" className="btn" disabled={ai.busy} onClick={() => ai.run("saveSecret", { name: "ANTHROPIC_API_KEY", value: "" })}>Remove key</button>}
+              <p className="small muted" style={{ margin: 0, flexBasis: "100%", maxWidth: 680 }}>
+                No key? Run <span className="mono">ant auth login</span> once in Terminal to sign in to your Claude Console account, and Offerward finds it by itself.
+                Max, Ultra and Team plans include monthly API credits: claim them in claude.ai under Settings, Billing.
+              </p>
             </form>
           ) : (
             <form className="grid2" onSubmit={(e) => {
@@ -111,9 +121,9 @@ export function Setup({ status, go }: { status: StatusT | null; go: (screen: "an
               const fd = new FormData(e.currentTarget);
               ai.run("saveSettings", { AI_PROVIDER: "lmstudio", LMSTUDIO_URL: String(fd.get("url") ?? ""), LMSTUDIO_MODEL: String(fd.get("model") ?? "") });
             }}>
-              <label className="field"><span className="label">LM Studio address</span><input className="input" name="url" defaultValue={data.settings.LMSTUDIO_URL ?? "http://localhost:1234/v1"} /></label>
-              <label className="field"><span className="label">Model</span><input className="input" name="model" defaultValue={data.settings.LMSTUDIO_MODEL ?? ""} placeholder="qwen2.5-14b-instruct" /></label>
-              <div className="row"><button className="btn btn-primary" disabled={ai.busy}>Use LM Studio</button></div>
+              <label className="field"><span className="label">Server address</span><input className="input" name="url" defaultValue={data.settings.LMSTUDIO_URL ?? local?.url ?? "http://localhost:1234/v1"} /></label>
+              <label className="field"><span className="label">Model</span><input className="input" name="model" defaultValue={data.settings.LMSTUDIO_MODEL ?? local?.model ?? ""} placeholder="qwen2.5-14b-instruct" /></label>
+              <div className="row"><button className="btn btn-primary" disabled={ai.busy}>Use this local model</button></div>
             </form>
           )}
           <div className="row"><Status result={ai.result} />{data.aiReady && <span className="mono muted">Using {data.aiLabel}</span>}</div>
