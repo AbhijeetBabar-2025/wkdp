@@ -6,7 +6,7 @@ export const API_NAMES = [
   "addFavorite", "removeFavorite", "toggleFavorite", "saveAnswers", "savePrefs", "saveSources", "saveAiCap",
   "saveSecret", "saveSettings", "pickResume", "setDefaultResume", "openLink",
   "gmail", "saveGoogleClient", "connectGmail", "disconnectGmail", "syncInbox",
-  "terms", "acceptTerms", "history", "openLicenses",
+  "terms", "acceptTerms", "history", "openLicenses", "recheckAi",
 ] as const;
 export type ApiName = (typeof API_NAMES)[number];
 /** Calls that only read: after any other call succeeds, the window is told to reload. */

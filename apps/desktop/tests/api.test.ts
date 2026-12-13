@@ -63,6 +63,12 @@ describe("named calls", () => {
     expect(await call("saveSettings", { AI_PROVIDER: "gpt" })).toMatchObject({ ok: false, message: expect.stringMatching(/claude or lmstudio/) });
   });
 
+  it("setup says what was found on this Mac, and Check this Mac again looks again", async () => {
+    // Looking is off in tests (OFFERWARD_LOCAL_AI=off, no `ant` profile), so nothing is found and no request is made.
+    expect(await call("setup")).toMatchObject({ ok: true, data: { found: { local: null, claudeSignIn: false } } });
+    expect(await call("recheckAi")).toEqual({ ok: true, data: expect.stringMatching(/^Nothing found on this Mac\. Start LM Studio or Ollama/) });
+  });
+
   it("adds a picked resume as the default, and a cancelled dialog changes nothing", async () => {
     picked.mockResolvedValueOnce(null);
     expect(await call("pickResume")).toEqual({ ok: true, data: null });

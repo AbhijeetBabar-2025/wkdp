@@ -16,6 +16,7 @@ import { applyPosting, recoverInterruptedRuns, type ApplyOutcome } from "../appl
 import { launchDriver, type BrowserDriver } from "../browser/driver";
 import { ensureDryRunWindow, isPaused, prefNum } from "./prefs";
 import { provider } from "../llm";
+import { refreshAiChoice } from "../localAi";
 import { termsAccepted } from "../terms";
 import { siteAtLimit } from "./pacing";
 import { AiLimitError, aiLimitReached } from "../usage";
@@ -219,6 +220,7 @@ export async function engineTick() {
   running.add(id);
   try {
     prepareTick();
+    await refreshAiChoice(); // a local model or Claude sign-in may have appeared or gone since the last cycle
     await watchFavorites();
     await ingestFeeds();
     await watchCompanies();

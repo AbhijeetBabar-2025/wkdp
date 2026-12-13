@@ -11,7 +11,7 @@ import { aiLimitHolds, todayDigest } from "@offerward/core/engine/pipeline";
 import { DEFAULT_PREFS, dryRunDaysLeft, getPref, isDryRun, isPaused, NUMERIC_BOUNDS, prefList, setPref, type PrefKey } from "@offerward/core/engine/prefs";
 import { needsYouCount } from "@offerward/core/events";
 import { disconnectGmail, gmailAccount, googleAuthUrl, googleConfigured, googleExchange } from "@offerward/core/gmail";
-import { aiLabel, aiReady, provider } from "@offerward/core/llm";
+import { aiFound, aiLabel, aiReady, provider, recheckAi } from "@offerward/core/llm";
 import { listResumes, saveResume, setDefaultResume } from "@offerward/core/resumes";
 import { safeUrl } from "@offerward/core/safe";
 import { syncNow } from "@offerward/core/sync";
@@ -96,8 +96,9 @@ export function createApi(deps: ApiDeps) {
     },
     async setup() {
       const s = deps.store;
+      const ready = await aiReady(); // first: it looks again for what's installed, which provider() then reads
       return ok({
-        provider: provider(), aiLabel: aiLabel(), aiReady: await aiReady(), secrets: s.secretsSet(), settings: s.settings(), problem: s.problem(),
+        provider: provider(), aiLabel: aiLabel(), aiReady: ready, found: aiFound(), secrets: s.secretsSet(), settings: s.settings(), problem: s.problem(),
         resumes: listResumes().map((r) => ({ id: r.id, filename: r.filename, isDefault: !!r.is_default })),
       });
     },
@@ -219,6 +220,12 @@ export function createApi(deps: ApiDeps) {
       if (obj(arg).version !== TERMS_VERSION) return fail("The notice changed while it was open. Read it again, then accept.");
       acceptTerms();
       return ok("Thanks. Offerward can now fill and send applications, starting with a 7-day dry run.");
+    },
+    async recheckAi() {
+      await recheckAi();
+      const { local, claudeSignIn } = aiFound();
+      const names = [claudeSignIn && "a Claude sign-in", local && `${local.kind === "ollama" ? "Ollama" : "LM Studio"} with ${local.model}`].filter(Boolean);
+      return ok(names.length ? `Found ${names.join(" and ")}.` : "Nothing found on this Mac. Start LM Studio or Ollama with a model loaded, or sign in with ant auth login.");
     },
     async openLicenses() {
       const err = await deps.openLicenses();

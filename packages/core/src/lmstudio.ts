@@ -2,17 +2,20 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import type { AgentReply, AgentRequest } from "./apply/agent";
 import { setting } from "./config";
+import { foundLocalAi } from "./localAi";
 import { recordUsage, type Purpose } from "./usage";
 
-// LM Studio's OpenAI-compatible server (e.g. a Mac mini on the LAN running Qwen). Read per call.
-const base = () => (setting("LMSTUDIO_URL") ?? "http://localhost:1234/v1").replace(/\/+$/, "");
-export const lmstudioModel = () => setting("LMSTUDIO_MODEL") ?? "qwen2.5-14b-instruct";
-// Must match the context length the model is LOADED with in LM Studio.
-const context = () => Number(setting("LMSTUDIO_CONTEXT") ?? 8192);
+// An OpenAI-compatible local server: LM Studio (e.g. a Mac mini on the LAN running Qwen) or Ollama. Read per
+// call. Settings win; otherwise what localAi.ts found on this computer; otherwise the defaults.
+const base = () => (setting("LMSTUDIO_URL") ?? foundLocalAi()?.url ?? "http://localhost:1234/v1").replace(/\/+$/, "");
+export const lmstudioModel = () => setting("LMSTUDIO_MODEL") ?? (setting("LMSTUDIO_URL") ? undefined : foundLocalAi()?.model) ?? "qwen2.5-14b-instruct";
+// Must match the context length the model is LOADED with (found automatically for LM Studio on this computer).
+const context = () => Number(setting("LMSTUDIO_CONTEXT") ?? (setting("LMSTUDIO_URL") ? undefined : foundLocalAi()?.context) ?? 8192);
 const TIMEOUT_MS = 5 * 60_000; // a 14B model can take a while on long documents
 
+/** A local server is set (LMSTUDIO_URL) or was found on this computer. */
 export function lmstudioConfigured(): boolean {
-  return !!setting("LMSTUDIO_URL");
+  return !!setting("LMSTUDIO_URL") || !!foundLocalAi();
 }
 
 // Rough token estimate — good enough to stay under the window (≈3.5 chars/token).

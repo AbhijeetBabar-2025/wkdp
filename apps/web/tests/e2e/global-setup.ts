@@ -64,6 +64,7 @@ export default async function setup(project: TestProject) {
       JOB_HUNT_DATA: dataDir,
       JOB_HUNT_RESUME_FOLDER: path.join(dataDir, "import-folder"), // empty: results never depend on files next to the repo
       ANTHROPIC_CONFIG_DIR: "/nonexistent/anthropic-config", // never the developer's own `ant auth login`
+      OFFERWARD_LOCAL_AI: "off", // nor their running LM Studio or Ollama
       LOCAL_SIGNIN: "1",
       E2E_ACCOUNTS: "1",
       JOB_HUNT_SINGLE_ACCOUNT: "",
